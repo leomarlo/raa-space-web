@@ -1,8 +1,9 @@
 % John Dowland to Sir Robert Cecil (1595): study edition.
 % Part I : full letter, original | modern English, the seven performance
 %          passages highlighted, followed by the explanatory notes.
-% Part II: one page per passage, original | modern English, with a list of
-%          pronunciations and meanings at the bottom.
+% Part II: running order of the evening (stage directions, recitals and
+%          songs in sequence), with pronunciations and meanings at the
+%          bottom of each page.
 %
 % Build (LuaLaTeX is required for the lua-ul highlighting), from documents/:
 %   cd src && lualatex -output-directory=../out/doulande dowland-letter.tex
@@ -13,11 +14,13 @@
 \setmainfont{EBGaramond}[Extension=.otf, UprightFont=*-Regular, ItalicFont=*-Italic,
   BoldFont=*-SemiBold, BoldItalicFont=*-SemiBoldItalic]
 \usepackage{microtype}
-\usepackage[dvipsnames]{xcolor}
+\usepackage[dvipsnames,table]{xcolor}
 \usepackage{luacolor}
 \usepackage{lua-ul}
 \usepackage{paracol}
 \usepackage{multicol}
+\usepackage{tabularx}
+\usepackage{tikz}
 \usepackage[hidelinks]{hyperref}
 
 \setlength{\parindent}{0pt}
@@ -61,7 +64,7 @@
 \newcommand{\fn}[1]{\textsuperscript{\color{notecol}#1}}
 % Interlude inside passage 6.
 \newcommand{\intermission}{\par\begin{center}\color{tag6}\small\itshape
-  \textasciitilde\ [Marenzio song] \textasciitilde\end{center}\par}
+  \textasciitilde\ [Semper Dowland, semper dolens] \textasciitilde\end{center}\par}
 \newcommand{\colhead}[1]{{\small\scshape\color{black!60}#1}\par\vspace{-0.2em}}
 
 % Explanatory notes.
@@ -72,9 +75,22 @@
   {\bfseries #1}\if\relax\detokenize{#2}\relax\else\ {\color{black!60}[#2]}\fi
   \ -- #3\par}
 
+% Performance markup inside the recited text. Silent in Part I (the letter);
+% Part II redefines them: \stress = syllable to emphasise (bold),
+% \act = acting cue for Dowland, inline.
+\newcommand{\stress}[1]{#1}
+\newcommand{\act}[1]{\ignorespaces}
+% Rolling eyes, for acting cues.
+\newcommand{\rolleyes}{\tikz[baseline=-0.6ex,x=1ex,y=1ex,line width=0.4pt]{%
+  \draw (0,0) circle (1);
+  \draw (-0.38,0.2) circle (0.26); \draw (0.38,0.2) circle (0.26);
+  \fill (-0.38,0.37) circle (0.12); \fill (0.38,0.37) circle (0.12);
+  \draw (-0.35,-0.45) -- (0.35,-0.45);}}
+
 \input{doulande/text}
 \input{doulande/notes}
 \input{doulande/glossary}
+\input{doulande/adapted}
 
 \begin{document}
 
@@ -261,44 +277,196 @@ spelling as given at
 \par}
 
 % ================================================================= PART II
-% One page per passage.
-\newcommand{\passagepage}[4]{%
-  \begin{paracol}{2}
-  \colhead{Original (1595)}
-  #2
-  \switchcolumn
-  \colhead{Modern English}
-  #3
-  \end{paracol}
-  % Passage caption below the excerpt.
-  \par\vspace{0.4em}
-  \noindent{\Large\colorbox{tag#1}{\color{white}\bfseries\,#1\,}\enspace
-    \color{tag#1}\ptitle{#1}}\par\vspace{0.1em}
-  \noindent{\color{tag#1}\rule{\linewidth}{1.2pt}}\par
-  \vfill
-  \noindent{\color{tag#1}\rule{\linewidth}{0.6pt}}\par
-  {\small\colhead{Pronunciation and meanings}
+% Running order of the evening.
+\colorlet{stagecol}{black!58}
+\colorlet{adaptcol}{BrickRed}
+\colorlet{songbg}{black!7}
+
+% Stress and acting cues become visible from here on.
+\renewcommand{\stress}[1]{\textbf{#1}}
+\renewcommand{\act}[1]{{\color{stagecol}\small\itshape(#1)}}
+% Directive that holds for the whole piece.
+\newcommand{\directive}[1]{\par\vspace{0.4em}\noindent\fcolorbox{stagecol}{white}{%
+  \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\centering
+  {\small\scshape\color{stagecol}Throughout}\enspace{\itshape #1}}}\par\vspace{0.3em}}
+
+% Added or changed for the stage: red, in square brackets.
+\newcommand{\adapt}[1]{{\color{adaptcol}[#1]}}
+\newcommand{\tbd}{to be decided}
+% Stage direction, in italics.
+\newcommand{\stage}[1]{\par\vspace{0.45em}\noindent
+  {\color{stagecol}\itshape Stage direction: #1}\par\vspace{0.25em}}
+% Question still to settle.
+\newcommand{\question}[1]{\par\noindent{\color{adaptcol}\small\bfseries ?\ }%
+  {\color{adaptcol}\small\itshape #1}\par}
+\newcommand{\breath}{\par\vspace{0.1em}\centerline{\color{stagecol}\small\itshape
+  short breathing break}\par\vspace{0.1em}}
+% Song cue: number, title, composer, duration of the reference recording.
+\newcommand{\song}[4]{\par\vspace{0.55em}\noindent
+  \colorbox{songbg}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\strut
+  {\small\scshape song #1}\enspace\textbf{#2}\hfill
+  {\small #3\enspace\textperiodcentered\enspace c.\,#4}\strut}}\par\vspace{0.35em}}
+% Recital: passage colour, label, original, modern English.
+\newcommand{\recital}[4]{\par\vspace{0.45em}\noindent
+  \colorbox{tag#1}{\color{white}\bfseries\small\,Recital #2\,}\par\nobreak\vspace{-0.15em}
+  \begin{paracol}{2}#3\switchcolumn #4\end{paracol}}
+% Bottom of page: pronunciations (#1) and, optionally, adaptation notes (#2).
+\newcommand{\pagegloss}[2]{\par\vfill
+  \noindent{\color{black!30}\rule{\linewidth}{0.5pt}}\par
+  {\footnotesize
+  \if\relax\detokenize{#2}\relax\else
+    \noindent{\color{adaptcol}\bfseries Adapted.}\ #2\par\vspace{0.2em}\fi
+  \noindent{\scshape\color{black!60}Pronunciation and meanings}\par\vspace{-0.3em}
   \begin{multicols}{2}
-  \setlength{\parskip}{0.15em}\raggedright
-  #4
-  \end{multicols}}
-}
+  \setlength{\parskip}{0.05em}\raggedright
+  #1
+  \end{multicols}}}
+% Overview rows.
+\newcommand{\ovstage}[1]{& {\color{stagecol}\itshape Stage} & {\color{stagecol}\itshape #1} & \\}
+\newcommand{\ovsong}[4]{\rowcolor{songbg}& \textsc{Song #1} & \textbf{#2}\ \ {\color{black!60}#3} & #4\\}
+\newcommand{\ovrec}[3]{& \colorbox{tag#1}{\color{white}\bfseries\footnotesize\,#2\,} & #3 & \\}
 
 \clearpage
-\section*{II.\enspace The seven passages}
-Each passage on its own page: original on the left, modern English on the
-right, and at the bottom a list of words to say or understand. Old spellings
-are read as the modern word given in brackets; capitals mark the stressed
-syllable. Several brackets give a period sound rather than the modern
-one (e.g.\ \emph{saarv} for serve, \emph{warld} for world, \emph{oown} for
-one, \emph{fart-n} for fortune).
+\section*{II.\enspace Running order}
+What happens when, from the first stage direction to the end. Stage
+directions are in italics ({\color{stagecol}\itshape to be decided} where
+not settled yet). Recitals give the original on the left and modern English
+on the right; text in \adapt{red brackets} is adapted for the stage and not
+in the letter. In the recited original, \stress{bold} marks the syllable to
+stress (es\stress{pied}) and {\color{stagecol}\small\itshape(small italics)} are
+acting cues for Dowland. Song lengths are those of the reference recordings,
+so the times are approximate.
 
-\passagepage{1}{\OiA\ \OiB}{\TiA\par\TiB}{\GlossI}
-\clearpage\passagepage{2}{\OiiA\ \OiiB\ \OiiC\ \OiiD}{\TiiA\par\TiiB\par\TiiC\par\TiiD}{\GlossII}
-\clearpage\passagepage{3}{\Oiii}{\Tiii}{\GlossIII}
-\clearpage\passagepage{4}{\Oiv}{\Tiv}{\GlossIV}
-\clearpage\passagepage{5}{\Ov}{\Tv}{\GlossV}
-\clearpage\passagepage{6}{\OviA\intermission\OviB}{\TviA\intermission\TviB}{\GlossVI}
-\clearpage\passagepage{7}{\Ovii\par\OviiClose}{\Tvii\par\TviiClose}{\GlossVII}
+\directive{The audience is Robert Cecil.}
+\directive{Whenever the Queen is mentioned: bow or look up.}
+
+\vspace{0.4em}
+{\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\linewidth}{@{}r@{\enspace}l@{\quad}X@{\quad}r@{}}
+\ovstage{Spotlight into an empty spot; on Karolina during Song 1}
+\ovsong{1}{O sweet woods, the delight of solitarienesse}{Dowland}{8:40}
+\ovstage{I come out of the darkness gradually into the spotlight}
+\ovrec{1}{1.1}{Ryght honorable \dots\ what and whomsoever. {\color{stagecol}\itshape Short break: I sit on a chair.}}
+\ovrec{1}{1.2}{Fiften yeares since \dots\ I beleved with them.}
+\ovstage{Leaving the scene with lowered head}
+\ovsong{2}{Flat Pavan}{John Johnson}{2:05}
+\ovstage{Joyfully jumping into the scene, waving a letter}
+\ovrec{2}{2.1}{And accordinge as I desired \dots\ coulde comande).}
+\ovsong{3}{The Honie-suckle}{Holborne}{1:30}
+\ovrec{2}{2.2}{When I cam to the Duke of Brunswicke \dots\ any prince in the worlde.}
+\ovsong{4}{The Fairie-round}{Holborne}{1:20}
+\ovrec{2}{2.3}{From thenc I went \dots\ got great favors. \adapt{adapted}}
+\ovsong{5}{Fine Knacks for Ladies}{Dowland}{3:52}
+\ovrec{3}{3.1}{For I hard \dots\ make her words true. \adapt{adapted}}
+\ovsong{6}{Can She Excuse}{Morley, after Dowland}{1:29}
+\ovrec{3}{3.2}{So in farther talke \dots\ the Quen wear a Catholycke. \adapt{adapted}}
+\ovsong{7}{Clear or Cloudy}{Dowland}{3:08}
+\ovrec{4}{4}{And on evenynge \dots\ a Catholicke at home. \adapt{adapted}}
+\ovsong{8}{Lasso vita mia}{Dowland}{3:18}
+\ovrec{5}{5}{Then in time passing on \dots\ beyond the seas. \adapt{adapted}}
+\ovsong{9}{Come again, sweet love doth now invite}{Dowland}{4:18}
+\ovstage{During the song: walking around, picking up stones, flicking them; lost}
+\ovrec{6}{6.1}{After my departure \dots\ like them selves. \adapt{adapted}}
+\ovsong{10}{Semper Dowland semper dolens}{Dowland}{3:21}
+\ovstage{During the song: lighting candles}
+\ovrec{6}{6.2}{God He knoweth \dots\ most redy to make amends.}
+\ovsong{11}{In Darkness Let Me Dwell}{Dowland}{4:03}
+\ovrec{7}{7}{If it pleasde your honor \dots\ semper Dowland. \adapt{adapted}}
+\ovsong{12}{Weep You No More, Sad Fountains}{Dowland}{4:53}
+\ovsong{13}{Celeste Giglio}{Fabritio Caroso}{2:53}
+& \textbf{End} & & \\
+\end{tabularx}}
+
+\vspace{0.3em}
+{\small\color{black!60}Music in total c.\,45 minutes (13 pieces).}
+
+% ---------------------------------------------------------------- page 1
+\clearpage
+\directive{The audience is Robert Cecil.}
+\directive{Whenever the Queen is mentioned: bow or look up.}
+\stage{Spotlight into an empty spot; on Karolina during Song 1.}
+\song{1}{O sweet woods, the delight of solitarienesse}{Dowland}{8:40}
+\question{How many verses does Karolina sing?}
+\stage{I come out of the darkness gradually into the spotlight. I look
+  above the audience, actually directly into the spotlight. Servile; heavier
+  and slower, but not too slow; searching for the right words, to make them
+  sound more servile.}
+\recital{1}{1.1}{\EvOiA}{\TiA}
+\stage{Short breathing break: I sit on a chair.}
+\pagegloss{\GlossIa}{Recital 1.1: the repeated phrases in brackets are
+  Dowland searching for the right words; the letter says each once.}
+
+% ---------------------------------------------------------------- page 1b
+\clearpage
+\recital{1}{1.2}{\OiB}{\TiB}
+\stage{Leaving the scene with lowered head.}
+\song{2}{Flat Pavan}{John Johnson}{2:05}
+\pagegloss{\GlossIb}{}
+
+% ---------------------------------------------------------------- page 2
+\clearpage
+\stage{Joyfully jumping into the scene, waving a letter.}
+\recital{2}{2.1}{\OiiA}{\TiiA}
+\song{3}{The Honie-suckle}{Anthony Holborne}{1:30}
+\stage{Convincing Cecil that I am worth, and valued, quite a lot.}
+\recital{2}{2.2}{\OiiB}{\TiiB}
+\stage{End the passage smiling and jumping.}
+\pagegloss{\GlossIIa}{}
+
+% ---------------------------------------------------------------- page 2b
+\clearpage
+\song{4}{The Fairie-round}{Anthony Holborne}{1:20}
+\recital{2}{2.3}{\OiiC\par\EvOiiD}{\TiiC\par\EvTiiD}
+\song{5}{Fine Knacks for Ladies}{Dowland}{3:52}
+\pagegloss{\GlossIIb}{Recital 2.3: the aside “Who does not?” is added
+  (optional).}
+
+% ---------------------------------------------------------------- page 3
+\clearpage
+\recital{3}{3.1}{\EvOiiiA}{\EvTiiiA}
+\song{6}{Can She Excuse}{Thomas Morley, after Dowland}{1:29}
+\recital{3}{3.2}{\EvOiiiB}{\EvTiiiB}
+\song{7}{Clear or Cloudy}{Dowland}{3:08}
+\pagegloss{\GlossIII}{Recital 3.1: Skidmore has not been introduced yet, so
+  the letter's “Whearunto he answered” becomes “Whearunto [a frend saied]”.
+  Recital 3.2: “said he, not me” is added; the second “thinck”, struck out in
+  the manuscript, is said with emphasis.}
+
+% ---------------------------------------------------------------- page 4
+\clearpage
+\recital{4}{4}{\EvOiv}{\EvTiv}
+\song{8}{Lasso vita mia}{Dowland}{3:18}
+\pagegloss{\GlossIV}{Recital 4: the slip “Uberti \dots\ pardon, Luca” is
+  added, and “me” in “mystake me ther”.}
+
+% ---------------------------------------------------------------- page 5
+\clearpage
+\recital{5}{5}{\EvOv}{\EvTv}
+\stage{During the song: walking around, picking up stones, flicking them;
+  looking left, looking right, being lost.}
+\song{9}{Come again, sweet love doth now invite}{Dowland}{4:18}
+\pagegloss{\GlossV}{The letter reads “and gest that my relygion was my
+  hinderance.” The bracketed slip names the Queen.}
+
+% ---------------------------------------------------------------- page 6
+\clearpage
+\recital{6}{6.1}{\EvOviA}{\EvTviA}
+\stage{During the song: lighting candles.}
+\song{10}{Semper Dowland semper dolens}{Dowland}{3:21}
+\recital{6}{6.2}{\OviB\OgDa}{\TviB\ \TgDa}
+\song{11}{In Darkness Let Me Dwell}{Dowland}{4:03}
+\pagegloss{\GlossVI}{Recital 6.1: “for what?” is added before “for wante”.}
+
+% ---------------------------------------------------------------- page 7
+\clearpage
+\stage{Last part: the light comes from the back; I am in black, barely visible.}
+\recital{7}{7}{\Ovii\par\EvOviiClose}{\Tvii\par\EvTviiClose}
+\song{12}{Weep You No More, Sad Fountains}{Dowland}{4:53}
+\song{13}{Celeste Giglio}{Fabritio Caroso}{2:53}
+\par\vspace{1.2em}
+\centerline{\bfseries\scshape End}
+\pagegloss{\GlossVII}{The letter closes “Your honors most bounden / for ever /
+  John Doulande”; on stage Dowland signs off “semper Dowland”.}
 
 \end{document}
