@@ -1,0 +1,506 @@
+% Dowland: A Letter from Nuremberg -- concert brochure (A5, British English).
+%
+% 12 pages (three folded A4 sheets):
+%    1  cover (the poster)
+%    2  RAA, thanks, sponsors
+%    3  contents
+%    4  about the artists
+%    5  about the programme
+%  6-7  John Dowland, lutenist
+%  8-9  a letter from Nuremberg
+%   10  the instrument and temperament
+%   11  original pronunciation
+%   12  back cover: the programme
+% Pages 2-11 carry the theme (pale sage-to-blue paper, copper "lute
+% strings" on the outer edge, diagonal strings across the foot); the
+% cover and the back cover have their own design.
+%
+% \tbc{...} marks text still to be confirmed or written (copper, bracketed).
+%
+% Logos are SVG in frontend/public; convert them once, from the repo root:
+%   mkdir -p documents/img/brochure
+%   for f in VeldzeLogoBlack raa_logo_black location_of_raa; do
+%     inkscape frontend/public/$f.svg --export-type=pdf \
+%       --export-filename=documents/img/brochure/$f.pdf; done
+%
+% Build (LuaLaTeX, run twice for the page references), from documents/:
+%   cd src && lualatex -output-directory=../out/doulande dowland-brochure.tex
+\documentclass[10pt,twoside]{article}
+
+\usepackage[paperwidth=148mm,paperheight=210mm,
+  top=18mm,bottom=27mm,inner=16mm,outer=25mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{EBGaramond}[Extension=.otf, UprightFont=*-Regular, ItalicFont=*-Italic,
+  BoldFont=*-SemiBold, BoldItalicFont=*-SemiBoldItalic, Numbers=OldStyle]
+\newfontfamily\liningfont{EBGaramond}[Extension=.otf, UprightFont=*-Regular,
+  BoldFont=*-SemiBold, Numbers=Lining]
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shadings}
+\usepackage{eso-pic}
+\usepackage[hidelinks,pdftitle={Dowland: A Letter from Nuremberg},
+  pdfauthor={RAA Cultural Space}]{hyperref}
+
+\graphicspath{{../img/brochure/}{../img/}{../../frontend/public/assets/dowland-a-letter-from-nuremberg/}}
+
+\linespread{1.08}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\pagestyle{empty}
+
+% ------------------------------------------------------------ colours
+% Taken from the poster.
+\definecolor{ink}{HTML}{3B4D61}      % slate blue of the lettering
+\definecolor{copper}{HTML}{C46F38}   % the strings
+\definecolor{sage}{HTML}{A9BB9F}     % upper left of the poster
+\definecolor{dusk}{HTML}{8FA9C4}     % lower right of the poster
+\colorlet{mist}{sage!50!dusk}
+% Pale versions for the inside pages, so the text stays easy to read.
+\colorlet{sageL}{sage!22!white}
+\colorlet{duskL}{dusk!22!white}
+\colorlet{mistL}{mist!22!white}
+\colorlet{soft}{ink!70}
+
+\color{ink}
+
+% ------------------------------------------------------------ theme
+\newif\ifbrotheme
+\newcommand{\runningtitle}{Dowland \textperiodcentered\ A Letter from Nuremberg}
+% Vertical strings, measured from the outer edge of the page.
+\newcommand{\strings}{%
+  \foreach \x in {5,7.5,9,12,13.5,16.5}
+    \draw[copper, line width=0.4pt, opacity=0.8] (148mm-\x mm,0) -- (148mm-\x mm,210mm);}
+% Diagonal strings across the foot, rising towards the outer edge.
+\newcommand{\footstrings}{%
+  \draw[copper, line width=0.4pt, opacity=0.8] (0,3mm)   -- (148mm,11mm);
+  \draw[copper, line width=0.4pt, opacity=0.8] (0,5.5mm) -- (148mm,14.5mm);
+  \draw[copper, line width=0.4pt, opacity=0.8] (0,9.5mm) -- (148mm,17mm);
+  \draw[copper, line width=0.4pt, opacity=0.8] (92mm,8.4mm) -- (92mm,11.6mm);}
+
+\AddToShipoutPictureBG{\ifbrotheme\AtPageLowerLeft{%
+  \begin{tikzpicture}[overlay]
+    \shade[upper left=sageL, upper right=mistL, lower left=mistL, lower right=duskL]
+      (0,0) rectangle (148mm,210mm);
+    \ifodd\value{page}
+      \begin{scope}\strings\footstrings\end{scope}
+      \node[anchor=south east, inner sep=0, text=copper]
+        at (123mm,19mm) {\small\thepage};
+      \node[anchor=south west, inner sep=0, text=soft]
+        at (16mm,19mm) {\kickerfont\scriptsize\runningtitle};
+    \else
+      \begin{scope}[xshift=148mm, xscale=-1]\strings\footstrings\end{scope}
+      \node[anchor=south west, inner sep=0, text=copper]
+        at (25mm,19mm) {\small\thepage};
+      \node[anchor=south east, inner sep=0, text=soft]
+        at (132mm,19mm) {\kickerfont\scriptsize\runningtitle};
+    \fi
+  \end{tikzpicture}}\fi}
+
+% ------------------------------------------------------------ type
+% Letter-spaced small capitals, as in the poster's subtitle.
+\newcommand{\kickerfont}{\addfontfeatures{LetterSpace=9}\scshape}
+\newcommand{\kicker}[1]{{\kickerfont\small\color{copper}#1}}
+% Section opening: kicker, title, short copper rule; label for the contents.
+\newcommand{\brosection}[3]{%
+  \par\noindent\kicker{#1}\par\vspace{0.35em}
+  \noindent{\fontsize{22}{25}\selectfont\bfseries #2}\label{#3}\par\vspace{0.4em}
+  \noindent{\color{copper}\rule{22mm}{0.6pt}}\par\vspace{1.1em}}
+\newcommand{\subhead}[1]{\par\vspace{0.8em}\noindent{\bfseries\large #1}\par\vspace{0.2em}}
+% Indented quotation in the margin colour.
+\newcommand{\pull}[2]{\par\vspace{0.7em}{\leftskip=1.6em\rightskip=1.6em
+  \noindent{\itshape #1}\par
+  \if\relax\detokenize{#2}\relax\else
+    \vspace{0.2em}\noindent\hfill{\small\color{soft}#2}\par\fi}\vspace{0.7em}}
+% Still to be confirmed or written.
+\newcommand{\tbc}[1]{{\color{copper}\itshape[#1]}}
+\newcommand{\work}[1]{\textit{#1}}
+
+% Artist entry: name, role, country, text.
+\newcommand{\artist}[4]{\par\vspace{0.9em}\noindent
+  {\large\bfseries #1}\par\vspace{0.05em}\noindent
+  \kicker{#2 \textperiodcentered\ #3}\par\vspace{0.3em}
+  \noindent #4\par}
+
+% Contents line: title, label.
+\newcommand{\tocline}[2]{\par\noindent #1\ \dotfill\
+  {\color{copper}\pageref{#2}}\par\vspace{0.75em}}
+
+% Programme line on the back cover: number, title, composer.
+\newcommand{\piece}[3]{\par\noindent
+  \makebox[7mm][l]{\color{copper}\liningfont\small #1}%
+  \parbox[t]{\dimexpr\linewidth-7mm\relax}{\raggedright
+  {\bfseries #2}\\[-0.1em]{\kickerfont\footnotesize\color{soft}#3}}\par\vspace{0.42em}}
+
+\begin{document}
+
+% ================================================================ 1  cover
+% The poster is 4:5, the page 1:1.414. Fill the height and trim the sides,
+% more on the left (wide margin) than on the right (logos).
+\global\brothemefalse
+\AddToShipoutPictureBG*{\AtPageLowerLeft{%
+  \begin{tikzpicture}[overlay]
+    \fill[dusk] (0,0) rectangle (148mm,210mm);
+    \node[anchor=south west, inner sep=0] at (-16mm,0)
+      {\includegraphics[height=210mm]{poster.jpeg}};
+  \end{tikzpicture}}}
+\null
+\clearpage
+
+% ================================================================ 2  RAA
+\global\brothemetrue
+\brosection{Radošā rūpnīca Veldze \textperiodcentered\ Riga}{RAA}{sec:raa}
+
+RAA is an independent cultural space in Radošā rūpnīca Veldze, the creative
+quarter at Matīsa iela 8 in the centre of Riga. Since it opened its doors on
+11~July 2025 it has been home to exhibitions, theatre, concerts, poetry
+readings, workshops, festivals and gatherings of every kind. Its name is short
+for \textit{reductio ad absurdum}, and at RAA you do not have to be loud to be
+heard.
+
+None of this would have been possible without those who have supported us:
+Radošā rūpnīca Veldze, which gave RAA a home, and the artists, volunteers,
+partners and audiences who filled it with life. We are deeply grateful to
+every one of you.
+
+Tonight's concert is one of the last RAA concerts at Matīsa iela~8, and
+perhaps the very last. Thank you for spending it with us.
+
+\vfill
+\begin{center}
+  \kicker{With the support of}\par\vspace{0.9em}
+  \raisebox{-0.5\height}{\includegraphics[height=11mm]{VeldzeLogoBlack.pdf}}%
+  \hspace{7mm}%
+  \raisebox{-0.5\height}{\includegraphics[height=16mm]{raa_logo_black.pdf}}%
+  \hspace{7mm}%
+  \raisebox{-0.5\height}{\includegraphics[height=11mm]{location_of_raa.pdf}}\par
+  \vspace{0.9em}
+  {\small\color{soft}raa.space \enspace\textperiodcentered\enspace @raa\_riga
+  \enspace\textperiodcentered\enspace Matīsa iela 8, Riga}
+\end{center}
+\clearpage
+
+% ================================================================ 3  contents
+\brosection{4 December 2026 \textperiodcentered\ RAA Cultural Space}{Contents}{sec:contents}
+
+\vspace{0.6em}
+{\large
+\tocline{Programme}{sec:programme}
+\tocline{About the Artists}{sec:artists}
+\tocline{About the Programme}{sec:about}
+\tocline{John Dowland, Lutenist}{sec:dowland}
+\tocline{A Letter from Nuremberg}{sec:letter}
+\tocline{The Instrument and Temperament}{sec:instrument}
+\tocline{Original Pronunciation: Early Modern English}{sec:op}
+}
+
+\vfill
+\pull{Dowland to thee is dear, whose heavenly touch\\
+Upon the lute doth ravish human sense.}{Richard Barnfield, 1598}
+\vspace{4mm}
+\clearpage
+
+% ================================================================ 4  artists
+\brosection{Voice \textperiodcentered\ violin \textperiodcentered\ harpsichord \textperiodcentered\ word}{About the Artists}{sec:artists}
+
+\artist{Karolina Parmas}{Soprano}{Lithuania}{%
+Karolina Parmas sings with the Lithuanian Baroque opera ensemble Lieto Fine,
+with whom she appeared at RAA in Philidor's comic opera \work{Blaise le
+savetier} during the RAA Chess Festival. \tbc{further biography}}
+
+\artist{Laura Šarova}{Violin}{Latvia}{%
+Laura Šarova played viola in the same production of \work{Blaise le savetier}
+at RAA. \tbc{further biography}}
+
+\artist{Jana Zariņa}{Harpsichord}{Latvia}{%
+Jana Zariņa is a historical keyboard player and sound artist whose work spans
+early music, contemporary improvisation, electro-acoustic performance and
+interdisciplinary art. She is the artistic director of RAA.
+\tbc{further biography}}
+
+\artist{Leonhard Horstmeyer}{Actor}{Germany}{%
+Leonhard Horstmeyer is part of the RAA team and appeared in the theatrical
+opening of RAA in July 2025. Tonight he gives his voice to John Dowland.
+\tbc{further biography}}
+\clearpage
+
+% ================================================================ 5  about the programme
+\brosection{Four hundred years}{About the Programme}{sec:about}
+
+This year the early music world marks four hundred years since the death of
+John Dowland (c.\,1563--1626), the English lutenist and composer whose songs of
+love, solitude and sorrow have never quite fallen silent.
+
+At the heart of the evening are seven of his songs, in which Renaissance
+poetry meets refined melody and harmony. Around them are instrumental pieces by
+his contemporaries John Johnson, Anthony Holborne and Thomas Morley, and a
+dance by the Italian dancing master Fabritio Caroso: a glimpse of the variety
+of the age, from intimate song to instrumental dialogue and dance. Voice,
+violin and harpsichord share the music between them.
+
+The dramatic thread is a letter. On 10~November 1595, in Nuremberg, after a
+journey that had taken a dangerous turn in Italy, Dowland wrote to Sir Robert
+Cecil, one of the most powerful men in Elizabeth~I's government. Between the
+pieces, seven passages from it are read in Early Modern English, bringing back
+the composer's own voice: his ambition, his disappointment, his loneliness
+and his longing to be accepted. The passages do not follow the order of the
+letter. Each is paired with one of Dowland's songs, so that the spoken and
+the sung comment on one another.
+
+One conceit runs through the evening. Dowland is not addressing a theatre
+audience; he is addressing Cecil. For the length of this concert, Sir Robert
+Cecil is you.
+
+A few connections are worth listening for. The \work{Flat Pavan} is by John
+Johnson, the royal lutenist whose death in 1594 left open the post that
+Dowland wanted so badly and did not get. \work{Can She Excuse} is Dowland's
+own galliard in Morley's arrangement for mixed consort, printed in 1599.
+And \work{Semper Dowland, semper dolens}, `always Dowland, always doleful', is
+the motto he made out of his own name.
+\clearpage
+
+% ================================================================ 6  Dowland I
+\brosection{c.\,1563--1626}{John Dowland, Lutenist}{sec:dowland}
+
+John Dowland was born in 1563, probably in London; almost nothing is known of
+his family or his first teachers. In 1580, at about seventeen, he went to Paris
+in the service of Sir Henry Cobham, Elizabeth~I's ambassador to the French
+court. There, as he would later confess, a circle of English Catholics filled
+his head with `many foolish ideas about religion', and he converted.
+
+Back in England he made his name as a lutenist. In 1588 he took his Bachelor
+of Music at Oxford, and by the early 1590s he was playing before the Queen. The
+lute was the instrument of the age, at once a solo instrument, a companion to
+the voice and a fixture of every cultivated household, and Dowland was its
+finest player.
+
+In 1594 the royal lutenist John Johnson died, and Dowland applied for his
+place, `thinking myself the most worthy candidate'. He had good friends at
+court, and still he did not get the post. He suspected that his religion was
+to blame.
+
+So he left England. He went first to the Duke of Brunswick at Wolfenbüttel,
+then to the Landgrave Moritz of Hesse at Kassel; both received him warmly and
+loaded him with gifts. From there he crossed the Alps, meaning to study with
+the madrigalist Luca Marenzio in Rome. He reached Venice, and then Florence,
+where he played before the Grand Duke. In Florence the journey took a darker
+turn: the story he tells in the letter at the centre of this evening.
+\clearpage
+
+% ================================================================ 7  Dowland II
+\kicker{Semper Dowland, semper dolens}\par\vspace{0.8em}
+
+Dowland was back in England by 1597, when he published \work{The First Booke
+of Songes or Ayres}. It became one of the most reprinted music books of its
+time, yet it still brought him no post at court. In 1598 he became lutenist to
+King Christian~IV of Denmark, among the best-paid servants of the Danish
+court. From Denmark came \work{The Second Booke} (1600), \work{The Third and
+Last Booke} (1603) and \work{Lachrimae, or Seaven Teares} (1604): seven pavans
+for viols and lute built on his most famous melody, the song we know as
+\work{Flow, my tears}.
+
+Dismissed by Christian in 1606, he returned to London. Only in 1612, under
+James~I, was he at last appointed one of the King's lutes. He died in London
+early in 1626 and was buried at St~Ann's, Blackfriars, on 20~February.
+
+Dowland made melancholy his signature: in his song texts, in a pavan called
+\work{Semper Dowland, semper dolens}, in the pun on his own name. It suited an
+age that prized melancholy as the temper of the thoughtful and the gifted. Yet
+the letter shows that the sorrow was not only a pose. Here is a man who wept
+`heartily' at his own fortune, who believed himself overlooked, and who could
+be proud, anxious and grateful within a single sentence.
+
+\pull{To see, to hear, to touch, to kiss, to die\\
+With thee again in sweetest sympathy.}{\work{Come Again}, 1597}
+\clearpage
+
+% ================================================================ 8  letter I
+\brosection{Nuremberg, 10 November 1595}{A Letter from Nuremberg}{sec:letter}
+
+In Florence, Dowland fell in with English Catholic exiles. A young priest named
+Skidmore, son of a courtier, told him that nine priests had just come from Rome
+on their way to England. A month later a Yorkshire friar named Baylie came to
+his lodging with a letter and a tempting offer: his discontent was known in
+Rome, the Pope would grant him a generous pension, and His Holiness and the
+cardinals would make much of him. His wife and children could be brought out
+of England, by people who risked their lives doing such things.
+
+He heard worse in the streets of Venice: open wishes for the Queen's death,
+and everywhere talk that the King of Spain was preparing to invade England
+the following summer. Dowland left Italy. From Nuremberg, on 10~November 1595,
+he wrote to Sir Robert Cecil, enclosing the friar's letter.
+
+Cecil (1563--1612), son of the great Lord Burghley, sat on the Queen's Privy
+Council and would become her Secretary of State the following year. He was
+exactly the man Dowland needed to convince.
+
+The letter is at once a confession, a defence, an intelligence report and a
+request for renewed trust. Dowland tells a careful story: youthful persuasion
+led him to Catholicism; his reputation blocked his advancement at home;
+foreign princes valued him; Catholic agents tempted him with money, honour and
+help for his family; and what he learned of their designs against the Queen
+brought him back to open loyalty. His information may well be sincere, but
+its presentation is strategic. It explains his past, distances him from
+treason, and asks Cecil to see him once more as a useful English subject.
+\clearpage
+
+% ================================================================ 9  letter II
+\kicker{In his own words}\par\vspace{0.8em}
+
+After his talk with the friar, Dowland writes:
+
+\vspace{0.6em}
+\noindent
+\begin{minipage}[t]{0.47\linewidth}\raggedright\small
+{\kickerfont\footnotesize\color{soft}1595}\par\vspace{0.3em}
+\itshape After my departure I caled to mynde our conference and got me by my
+self and wept hartely, to se my fortun so harde that I sholde becom sarvant to
+the gretest enemye of my prince, contry, wiff, children, and frends, for
+wante, and to make me like them selves.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}\raggedright\small
+{\kickerfont\footnotesize\color{soft}Today}\par\vspace{0.3em}
+After I left him, I recalled our conversation, withdrew by myself and wept
+bitterly. I grieved that my fortune should be so hard that poverty might force
+me to become the servant of the greatest enemy of my sovereign, my country, my
+wife, my children and my friends, and that they should try to make me like
+themselves.
+\end{minipage}
+
+\vspace{1.2em}
+The manuscript survives at Hatfield House among the Cecil Papers (volume 172,
+numbers 91--93): three sheets, with Dowland's crossings-out and his own
+spelling. He spells as he speaks, and not always the same way twice; he signs
+himself `John Doulande'. Tonight's readings keep his spelling as a guide to
+his sound (see page~\pageref{sec:op}).
+
+The letter ends as it began, with a bow:
+
+\pull{From Nurnberge, this xth of November 1595.\\
+Your honors most bounden\\
+for ever\\
+John Doulande}{}
+
+\vfill
+{\footnotesize\color{soft}The text follows David Pinto's transcription in the
+critical edition hosted by the University of Birmingham.}
+\clearpage
+
+% ================================================================ 10  instrument
+\brosection{Lute, harpsichord, violin}{The Instrument and Temperament}{sec:instrument}
+
+Dowland wrote his songs for voice and lute. The lute song, or `ayre', was
+printed so that the singer and the lutenist could read from one book, and
+\work{The First Booke} even sets out alternative parts for four voices facing
+in different directions, so that a whole company could sing around a table.
+The instrumental pieces, too, were written for the lute or for consorts in
+which the lute was at home.
+
+Tonight these lute parts are played on the harpsichord, in transcriptions for
+this concert. The change is less strange than it sounds. Both instruments
+pluck: the lutenist with the fingertips, the harpsichord with small quills set
+in motion by the keys. Both sound brightly and die away quickly, and both ask
+the player to suggest a long line through a succession of short notes. What
+the harpsichord loses in the lute's intimacy it gains in resonance and a
+firmer bass.
+
+The deeper difference lies in tuning. On a lute, each fret runs under all the
+strings at once, so its semitones must be roughly equal; lutenists placed their
+frets by rules of thumb close to what we now call equal temperament. Keyboard
+players of Dowland's time preferred meantone temperaments, in which the major
+thirds are pure and sweet and the common keys glow, at the cost of a few
+unusable `wolf' intervals in remote keys. Music conceived on the lute does not
+always sit comfortably in such a tuning, so carrying it to the harpsichord
+means choosing one. \tbc{temperament and pitch used tonight, and why}
+
+The violin was still a newcomer around 1600, an instrument of dance music and
+of the theatre. Holborne's collection of 1599 offers its pieces `for Viols,
+Violins, or other Musicall Winde Instruments': the music belonged to whoever
+had the instruments to hand.
+\clearpage
+
+% ================================================================ 11  OP
+\brosection{How Dowland sounded}{Original Pronunciation: Early Modern English}{sec:op}
+
+Dowland wrote in Early Modern English, the language of Shakespeare and of the
+King James Bible. Its words are mostly ours; its sound was not. The readings
+tonight are given in Original Pronunciation, or OP: a reconstruction of how
+English was spoken around 1600.
+
+The evidence comes from several directions: from the descriptions of
+sixteenth- and seventeenth-century spelling reformers and grammarians, from
+rhymes and puns that no longer work, and from the spellings of writers who,
+like Dowland, wrote largely as they spoke. In the letter he spells
+\textit{servant} as \textit{sarvant}, \textit{heard} as \textit{hard} and
+\textit{heartily} as \textit{hartely}. The `ar' sound survives today in
+\textit{clerk} and \textit{Derby}.
+
+Some features of OP that you will hear:
+\begin{itemize}\setlength{\itemsep}{0.1em}\setlength{\parskip}{0pt}
+\item the \textit{r} is sounded after vowels, as in much of the West Country,
+  Ireland or North America: \textit{lord}, \textit{heart}, \textit{servant};
+\item endings such as \textit{-tion} can take two syllables:
+  \textit{religi-on}, \textit{conversati-on};
+\item vowels sit in different places: \textit{die} and \textit{sympathy}, which
+  end the lines of \work{Come Again} quoted on page~\pageref{sec:dowland}, made
+  a true rhyme.
+\end{itemize}
+
+OP has returned to the stage over the past two decades, most famously at
+Shakespeare's Globe, and it often sounds less like a museum piece than like a
+family of regional accents: earthier, quicker and closer to the ear than the
+`Shakespearean' voice we are used to.
+
+\vspace{0.6em}
+Our warm thanks go to Warren Rusher \tbc{for his guidance on Original
+Pronunciation; confirm wording}.
+\clearpage
+
+% ================================================================ 12  back cover
+\global\brothemefalse
+\AddToShipoutPictureBG*{\AtPageLowerLeft{%
+  \begin{tikzpicture}[overlay]
+    \shade[upper left=sage, upper right=mist, lower left=mist, lower right=dusk]
+      (0,0) rectangle (148mm,210mm);
+    % strings on the outer (left) edge, mirroring the front cover
+    \begin{scope}[xshift=148mm, xscale=-1]
+      \foreach \x in {6,9,11,15,17,21}
+        \draw[copper, line width=0.5pt] (148mm-\x mm,0) -- (148mm-\x mm,210mm);
+    \end{scope}
+    % diagonal strings across the head, as on the poster
+    \foreach \y/\r in {178/203, 183/206, 189/209.5, 196/214}
+      \draw[copper, line width=0.5pt] (0,\y mm) -- (148mm,\r mm);
+    \draw[copper, line width=0.5pt] (88mm,191mm) -- (88mm,196mm);
+  \end{tikzpicture}}}
+\newgeometry{top=36mm,bottom=16mm,left=30mm,right=14mm}
+\noindent\kicker{4 December 2026 \textperiodcentered\ 19.00}\par\vspace{0.3em}
+\noindent{\fontsize{24}{27}\selectfont\bfseries Programme}\label{sec:programme}\par
+\vspace{0.4em}\noindent{\color{copper}\rule{22mm}{0.7pt}}\par\vspace{1.0em}
+
+\piece{1}{O sweet woods, the delight of solitarinesse}{John Dowland}
+\piece{2}{Flat Pavan}{John Johnson}
+\piece{3}{The Honie-suckle}{Anthony Holborne}
+\piece{4}{The Fairie-round}{Anthony Holborne}
+\piece{5}{Fine Knacks for Ladies}{John Dowland}
+\piece{6}{Can She Excuse}{Thomas Morley, after Dowland}
+\piece{7}{Clear or Cloudy}{John Dowland}
+\piece{8}{Lasso vita mia}{John Dowland}
+\piece{9}{Come Again, Sweet Love Doth Now Invite}{John Dowland}
+\piece{10}{Semper Dowland, semper dolens}{John Dowland}
+\piece{11}{In Darkness Let Me Dwell}{John Dowland}
+\piece{12}{Weep You No More, Sad Fountains}{John Dowland}
+\piece{13}{Celeste Giglio}{Fabritio Caroso}
+
+\vfill
+{\small Between the pieces, readings from John Dowland's letter to Sir Robert
+Cecil, Nuremberg, 10~November 1595.\par\vspace{0.5em}
+\color{soft}Karolina Parmas, soprano \textperiodcentered\ Laura Šarova, violin
+\textperiodcentered\ Jana Zariņa, harpsichord \textperiodcentered\ Leonhard
+Horstmeyer, actor\par\vspace{0.5em}
+RAA Cultural Space \textperiodcentered\ Matīsa iela 8, Riga\par}
+\restoregeometry
+
+\end{document}
