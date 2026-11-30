@@ -1,17 +1,18 @@
 % Dowland: A Letter from Nuremberg -- concert brochure (A5, British English).
 %
-% 12 pages (three folded A4 sheets):
+% Pages:
 %    1  cover (the poster)
 %    2  RAA, thanks, sponsors
 %    3  contents
-%    4  about the artists
-%    5  about the programme
-%  6-7  John Dowland, lutenist
-%  8-9  a letter from Nuremberg
-%   10  the instrument and temperament
-%   11  original pronunciation
-%   12  back cover: the programme
-% Pages 2-11 carry the theme (pale sage-to-blue paper, copper "lute
+%    4  programme in detail (pieces and readings)
+%    5  about the artists
+%    6  about the programme
+%  7-8  John Dowland, lutenist
+% 9-10  a letter from Nuremberg
+%   11  the instrument and temperament (text by Kaspars Putriņš)
+%   12  original pronunciation
+%   13  back cover: the programme at a glance
+% Pages 2-12 carry the theme (pale sage-to-blue paper, copper "lute
 % strings" on the outer edge, diagonal strings across the foot); the
 % cover and the back cover have their own design.
 %
@@ -135,6 +136,14 @@
   \parbox[t]{\dimexpr\linewidth-7mm\relax}{\raggedright
   {\bfseries #2}\\[-0.1em]{\kickerfont\footnotesize\color{soft}#3}}\par\vspace{0.42em}}
 
+% Detailed programme: a piece on one line, composer to the right ...
+\newcommand{\dpiece}[3]{\par\vspace{0.3em}\noindent
+  \makebox[7mm][l]{\color{copper}\liningfont\small #1}%
+  {\bfseries #2}\hfill{\kickerfont\footnotesize\color{soft}#3}\par}
+% ... and a reading between pieces: incipit in Dowland's spelling.
+\newcommand{\reading}[1]{\par\vspace{0.15em}\noindent\hspace{7mm}%
+  {\small\color{soft}Reading\enspace}{\small\itshape #1}\par\vspace{0.15em}}
+
 \begin{document}
 
 % ================================================================ 1  cover
@@ -203,7 +212,43 @@ Upon the lute doth ravish human sense.}{Richard Barnfield, 1598}
 \vspace{4mm}
 \clearpage
 
-% ================================================================ 4  artists
+% ================================================================ 4  programme in detail
+\brosection{4 December 2026 \textperiodcentered\ 19.00}{Programme}{sec:programme}
+
+\dpiece{1}{O sweet woods, the delight of solitarinesse}{Dowland}
+\reading{Ryght honorable \dots\ Fiften yeares since \dots}
+\dpiece{2}{Flat Pavan}{John Johnson}
+\reading{And accordinge as I desired \dots}
+\dpiece{3}{The Honie-suckle}{Holborne}
+\reading{When I cam to the Duke of Brunswicke \dots}
+\dpiece{4}{The Fairie-round}{Holborne}
+\reading{From thenc I went \dots\ to Florence}
+\dpiece{5}{Fine Knacks for Ladies}{Dowland}
+\reading{For I hard that Her Majestie \dots}
+\dpiece{6}{Can She Excuse}{Morley, after Dowland}
+\reading{So in farther talke we spake of preists \dots}
+\dpiece{7}{Clear or Cloudy}{Dowland}
+\reading{And on evenynge I was walkinge upon the piazzo \dots}
+\dpiece{8}{Lasso vita mia}{Dowland}
+\reading{Then in time passing on Mr.\ Johnson died \dots}
+\dpiece{9}{Come Again, Sweet Love Doth Now Invite}{Dowland}
+\reading{After my departure \dots}
+\dpiece{10}{Semper Dowland, semper dolens}{Dowland}
+\reading{God He knoweth \dots}
+\dpiece{11}{In Darkness Let Me Dwell}{Dowland}
+\reading{If it pleasde your honor \dots}
+\dpiece{12}{Weep You No More, Sad Fountains}{Dowland}
+\dpiece{13}{Celeste Giglio}{Fabritio Caroso}
+
+\vfill
+{\small\color{soft}The readings are passages from Dowland's letter to Sir
+Robert Cecil (see page~\pageref{sec:letter}), spoken in Original Pronunciation
+(page~\pageref{sec:op}).\par\vspace{0.4em}
+The harpsichord is tuned in quarter-comma meantone temperament (see
+page~\pageref{sec:instrument}).\par}
+\clearpage
+
+% ================================================================ 5  artists
 \brosection{Voice \textperiodcentered\ violin \textperiodcentered\ harpsichord \textperiodcentered\ word}{About the Artists}{sec:artists}
 
 \artist{Karolina Parmas}{Soprano}{Lithuania}{%
@@ -227,7 +272,7 @@ opening of RAA in July 2025. Tonight he gives his voice to John Dowland.
 \tbc{further biography}}
 \clearpage
 
-% ================================================================ 5  about the programme
+% ================================================================ 6  about the programme
 \brosection{Four hundred years}{About the Programme}{sec:about}
 
 This year the early music world marks four hundred years since the death of
@@ -262,7 +307,7 @@ And \work{Semper Dowland, semper dolens}, `always Dowland, always doleful', is
 the motto he made out of his own name.
 \clearpage
 
-% ================================================================ 6  Dowland I
+% ================================================================ 7  Dowland I
 \brosection{c.\,1563--1626}{John Dowland, Lutenist}{sec:dowland}
 
 John Dowland was born in 1563, probably in London; almost nothing is known of
@@ -290,7 +335,7 @@ where he played before the Grand Duke. In Florence the journey took a darker
 turn: the story he tells in the letter at the centre of this evening.
 \clearpage
 
-% ================================================================ 7  Dowland II
+% ================================================================ 8  Dowland II
 \kicker{Semper Dowland, semper dolens}\par\vspace{0.8em}
 
 Dowland was back in England by 1597, when he published \work{The First Booke
@@ -317,7 +362,7 @@ be proud, anxious and grateful within a single sentence.
 With thee again in sweetest sympathy.}{\work{Come Again}, 1597}
 \clearpage
 
-% ================================================================ 8  letter I
+% ================================================================ 9  letter I
 \brosection{Nuremberg, 10 November 1595}{A Letter from Nuremberg}{sec:letter}
 
 In Florence, Dowland fell in with English Catholic exiles. A young priest named
@@ -347,7 +392,7 @@ its presentation is strategic. It explains his past, distances him from
 treason, and asks Cecil to see him once more as a useful English subject.
 \clearpage
 
-% ================================================================ 9  letter II
+% ================================================================ 10  letter II
 \kicker{In his own words}\par\vspace{0.8em}
 
 After his talk with the friar, Dowland writes:
@@ -389,40 +434,22 @@ John Doulande}{}
 critical edition hosted by the University of Birmingham.}
 \clearpage
 
-% ================================================================ 10  instrument
-\brosection{Lute, harpsichord, violin}{The Instrument and Temperament}{sec:instrument}
+% ================================================================ 11  instrument
+\brosection{Quarter-comma meantone}{The Instrument and Temperament}{sec:instrument}
 
-Dowland wrote his songs for voice and lute. The lute song, or `ayre', was
-printed so that the singer and the lutenist could read from one book, and
-\work{The First Booke} even sets out alternative parts for four voices facing
-in different directions, so that a whole company could sing around a table.
-The instrumental pieces, too, were written for the lute or for consorts in
-which the lute was at home.
+The doves intertwine their white feathers with the deep green of laurel,
+evoking the spirit of 16th-century Venetian instrument-making. Inspired by the
+historical principles of Venetian instrument design, this instrument was
+conceived to honour the subtle harmonic relationships of the quarter-comma
+meantone temperament, particularly its characteristic two-sharp tonalities.
+The idea emerged from a moment of realisation---a growing understanding of how
+its structural principles could embody and preserve the delicate balance of
+this tuning system.
 
-Tonight these lute parts are played on the harpsichord, in transcriptions for
-this concert. The change is less strange than it sounds. Both instruments
-pluck: the lutenist with the fingertips, the harpsichord with small quills set
-in motion by the keys. Both sound brightly and die away quickly, and both ask
-the player to suggest a long line through a succession of short notes. What
-the harpsichord loses in the lute's intimacy it gains in resonance and a
-firmer bass.
-
-The deeper difference lies in tuning. On a lute, each fret runs under all the
-strings at once, so its semitones must be roughly equal; lutenists placed their
-frets by rules of thumb close to what we now call equal temperament. Keyboard
-players of Dowland's time preferred meantone temperaments, in which the major
-thirds are pure and sweet and the common keys glow, at the cost of a few
-unusable `wolf' intervals in remote keys. Music conceived on the lute does not
-always sit comfortably in such a tuning, so carrying it to the harpsichord
-means choosing one. \tbc{temperament and pitch used tonight, and why}
-
-The violin was still a newcomer around 1600, an instrument of dance music and
-of the theatre. Holborne's collection of 1599 offers its pieces `for Viols,
-Violins, or other Musicall Winde Instruments': the music belonged to whoever
-had the instruments to hand.
+\par\vspace{0.6em}\noindent\hfill{\small\color{soft}Kaspars Putriņš}\par
 \clearpage
 
-% ================================================================ 11  OP
+% ================================================================ 12  OP
 \brosection{How Dowland sounded}{Original Pronunciation: Early Modern English}{sec:op}
 
 Dowland wrote in Early Modern English, the language of Shakespeare and of the
@@ -459,7 +486,7 @@ Our warm thanks go to Warren Rusher \tbc{for his guidance on Original
 Pronunciation; confirm wording}.
 \clearpage
 
-% ================================================================ 12  back cover
+% ================================================================ 13  back cover
 \global\brothemefalse
 \AddToShipoutPictureBG*{\AtPageLowerLeft{%
   \begin{tikzpicture}[overlay]
@@ -477,7 +504,7 @@ Pronunciation; confirm wording}.
   \end{tikzpicture}}}
 \newgeometry{top=36mm,bottom=16mm,left=30mm,right=14mm}
 \noindent\kicker{4 December 2026 \textperiodcentered\ 19.00}\par\vspace{0.3em}
-\noindent{\fontsize{24}{27}\selectfont\bfseries Programme}\label{sec:programme}\par
+\noindent{\fontsize{24}{27}\selectfont\bfseries Programme}\label{sec:programme-glance}\par
 \vspace{0.4em}\noindent{\color{copper}\rule{22mm}{0.7pt}}\par\vspace{1.0em}
 
 \piece{1}{O sweet woods, the delight of solitarinesse}{John Dowland}
@@ -498,8 +525,9 @@ Pronunciation; confirm wording}.
 {\small Between the pieces, readings from John Dowland's letter to Sir Robert
 Cecil, Nuremberg, 10~November 1595.\par\vspace{0.5em}
 \color{soft}Karolina Parmas, soprano \textperiodcentered\ Laura Šarova, violin
-\textperiodcentered\ Jana Zariņa, harpsichord \textperiodcentered\ Leonhard
+\textperiodcentered\ Jana Zariņa, harpsichord* \textperiodcentered\ Leonhard
 Horstmeyer, actor\par\vspace{0.5em}
+*\,Tuned in quarter-comma meantone temperament.\par\vspace{0.5em}
 RAA Cultural Space \textperiodcentered\ Matīsa iela 8, Riga\par}
 \restoregeometry
 
