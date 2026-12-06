@@ -1,12 +1,26 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import RaaHieroglyphMatrix from '@/components/RaaHieroglyphMatrix';
 import Entrance from '@/components/Entrance';
 import EventLinks from '@/components/EventLinks';
 import EventPageContent from '@/components/EventPageContent';
+import TicketButton from '@/components/TicketButton';
 import { useState } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
+
+const galleryImages = [
+  { file: '3.jpg', width: 1080, height: 1350 },
+  { file: '4.jpg', width: 1080, height: 1350 },
+  { file: '5.jpg', width: 1080, height: 1350 },
+  { file: 'gutmane.jpeg', width: 1197, height: 1600 },
+  { file: 'harijs.jpeg', width: 1080, height: 1208 },
+].map(({ file, width, height }) => ({
+  src: `/assets/raa-ceturtdienas-dec-10/${file}`,
+  width,
+  height,
+}));
 
 export default function Page() {
   const [navOpen, setNavOpen] = useState(false);
@@ -31,11 +45,23 @@ export default function Page() {
       />
 
       <div className="relative z-10 py-20 px-4 sm:px-8 pointer-events-auto flex justify-center">
-        <EventPageContent event={event}>
+        <EventPageContent event={event} titleAction={<TicketButton event={event} />}>
           <p className="mt-6 text-sm opacity-80">
             {event.when} · {event.location} · {event.price}
           </p>
-          <EventLinks event={event} />
+          <EventLinks event={event} externalIsTicket />
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
+            {galleryImages.map((img) => (
+              <Image
+                key={img.src}
+                src={img.src}
+                alt={event.title}
+                width={img.width}
+                height={img.height}
+                className="w-full h-auto rounded-lg"
+              />
+            ))}
+          </div>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
               href="/raa-ceturtdienas"

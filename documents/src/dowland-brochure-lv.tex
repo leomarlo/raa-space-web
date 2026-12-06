@@ -1,0 +1,555 @@
+% Dowland: A Letter from Nuremberg -- concert brochure, LATVIAN version (A5).
+% Same design as dowland-brochure.tex; the letter and the song texts stay in
+% the original English.
+%
+% Pages:
+%    1  cover (the poster)
+%    2  RAA, thanks, sponsors
+%    3  contents
+%  4-5  programme in detail (pieces and recitals)
+%    5  about the artists
+%    6  about the programme
+%  7-8  John Dowland, lutenist
+% 9-10  a letter from Nuremberg
+%   11  the instrument and temperament (text by Kaspars Putriņš)
+%   12  original pronunciation
+%   13  back cover: the programme at a glance
+% Pages 2-12 carry the theme (pale sage-to-blue paper, copper "lute
+% strings" on the outer edge, diagonal strings across the foot); the
+% cover and the back cover have their own design.
+%
+% \tbc{...} marks text still to be confirmed or written (copper, bracketed).
+%
+% Logos are SVG in frontend/public; convert them once, from the repo root:
+%   mkdir -p documents/img/brochure
+%   for f in VeldzeLogoBlack raa_logo_black location_of_raa; do
+%     inkscape frontend/public/$f.svg --export-type=pdf \
+%       --export-filename=documents/img/brochure/$f.pdf; done
+%
+% Build (LuaLaTeX, run twice for the page references), from documents/:
+%   cd src && lualatex -output-directory=../out/doulande dowland-brochure-lv.tex
+\documentclass[twoside]{article}
+\usepackage[fontsize=15pt]{scrextend}
+
+\usepackage[paperwidth=148mm,paperheight=210mm,
+  top=8mm,bottom=27mm,inner=6mm,outer=19mm]{geometry}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{latvian}
+\setotherlanguage[variant=british]{english}
+\setmainfont{EBGaramond}[Extension=.otf, UprightFont=*-Regular, ItalicFont=*-Italic,
+  BoldFont=*-SemiBold, BoldItalicFont=*-SemiBoldItalic, Numbers=OldStyle]
+\newfontfamily\liningfont{EBGaramond}[Extension=.otf, UprightFont=*-Regular,
+  BoldFont=*-SemiBold, ItalicFont=*-Italic, BoldItalicFont=*-SemiBoldItalic, Numbers=Lining]
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{adjustbox}
+\usepackage{tikz}
+\usetikzlibrary{shadings}
+\usepackage{eso-pic}
+\usepackage[most]{tcolorbox}
+\usepackage{lua-ul}
+\usepackage[hidelinks,pdftitle={Dowland: A Letter from Nuremberg},
+  pdfauthor={RAA kultūras telpa}]{hyperref}
+
+\graphicspath{{../img/brochure/}{../img/}{../../frontend/public/assets/dowland-a-letter-from-nuremberg/}}
+
+\linespread{1.08}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{0.5em plus 0.15em}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\pagestyle{empty}
+
+% ------------------------------------------------------------ colours
+% Taken from the poster.
+\definecolor{ink}{HTML}{3B4D61}      % slate blue of the lettering
+\definecolor{copper}{HTML}{C46F38}   % the strings
+\definecolor{sage}{HTML}{A9BB9F}     % upper left of the poster
+\definecolor{dusk}{HTML}{8FA9C4}     % lower right of the poster
+\colorlet{mist}{sage!50!dusk}
+% Pale versions for the inside pages, so the text stays easy to read.
+\colorlet{sageL}{sage!22!white}
+\colorlet{duskL}{dusk!22!white}
+\colorlet{mistL}{mist!22!white}
+\colorlet{soft}{ink!70}
+
+\color{ink}
+
+% ------------------------------------------------------------ theme
+\newif\ifbrotheme
+% Leave out page number and running title (strings stay), for a full page.
+\newif\ifnofooter
+\newcommand{\runningtitle}{Daulends \textperiodcentered\ Vēstule no Nirnbergas}
+% Vertical strings, measured from the outer edge of the page.
+\newcommand{\strings}{%
+  \foreach \x in {5,7.5,9,12,13.5,16.5}
+    \draw[copper, line width=0.4pt, opacity=0.8] (148mm-\x mm,0) -- (148mm-\x mm,210mm);}
+% Diagonal strings across the foot, rising towards the outer edge.
+\newcommand{\footstrings}{%
+  \draw[copper, line width=0.4pt, opacity=0.8] (0,3mm)   -- (148mm,11mm);
+  \draw[copper, line width=0.4pt, opacity=0.8] (0,5.5mm) -- (148mm,14.5mm);
+  \draw[copper, line width=0.4pt, opacity=0.8] (0,9.5mm) -- (148mm,17mm);
+  \draw[copper, line width=0.4pt, opacity=0.8] (92mm,8.4mm) -- (92mm,11.6mm);}
+
+\AddToShipoutPictureBG{\ifbrotheme\AtPageLowerLeft{%
+  \begin{tikzpicture}[overlay]
+    \shade[upper left=sageL, upper right=mistL, lower left=mistL, lower right=duskL]
+      (0,0) rectangle (148mm,210mm);
+    \ifodd\value{page}
+      \begin{scope}\strings\footstrings\end{scope}
+      \ifnofooter\else
+      \node[anchor=south east, inner sep=0, text=copper]
+        at (129mm,19mm) {\small\thepage};
+      \node[anchor=south west, inner sep=0, text=soft]
+        at (6mm,19mm) {\kickerfont\scriptsize\runningtitle};
+      \fi
+    \else
+      \begin{scope}[xshift=148mm, xscale=-1]\strings\footstrings\end{scope}
+      \ifnofooter\else
+      \node[anchor=south west, inner sep=0, text=copper]
+        at (19mm,19mm) {\small\thepage};
+      \node[anchor=south east, inner sep=0, text=soft]
+        at (142mm,19mm) {\kickerfont\scriptsize\runningtitle};
+      \fi
+    \fi
+  \end{tikzpicture}}\fi}
+
+% ------------------------------------------------------------ type
+% Letter-spaced small capitals, as in the poster's subtitle.
+\newcommand{\kickerfont}{\addfontfeatures{LetterSpace=9}\scshape}
+\newcommand{\kicker}[1]{{\kickerfont\fontsize{14}{17}\selectfont\addfontfeatures{LetterSpace=6}\color{copper}#1}}
+% Section opening: kicker, title, short copper rule; label for the contents.
+\newcommand{\brosection}[3]{%
+  \par{\setlength{\parskip}{0pt}\noindent\kicker{#1}\par\vspace{0.25em}
+  \noindent{\fontsize{24}{27}\selectfont\bfseries #2}\label{#3}\par\vspace{0.1em}
+  \noindent{\color{copper}\rule{22mm}{0.6pt}}\par}\vspace{0.3em}}
+\newcommand{\subhead}[1]{\par\vspace{0.8em}\noindent{\bfseries\large #1}\par\vspace{0.2em}}
+% Indented quotation in the margin colour.
+\newcommand{\pull}[2]{\par\vspace{0.7em}{\leftskip=1.6em\rightskip=1.6em
+  \noindent{\itshape #1}\par
+  \if\relax\detokenize{#2}\relax\else
+    \vspace{0.2em}\noindent\hfill{\small\color{soft}#2}\par\fi}\vspace{0.7em}}
+% Still to be confirmed or written.
+\newcommand{\tbc}[1]{{\color{copper}\itshape[#1]}}
+\newcommand{\work}[1]{\textit{#1}}
+% Two text sizes: 15pt (class size) for RAA, programme and artists; this
+% slightly smaller one for the text-heavy sections.
+% ------------------------------------------------------------ the letter
+\newcommand{\letterfont}{\fontsize{11}{13.3}\selectfont\setlength{\parskip}{0.3em}\setlength{\parindent}{0pt}}
+\newcommand{\notefont}{\fontsize{10.5}{13}\selectfont\setlength{\parskip}{0.3em}\setlength{\parindent}{0pt}}
+\newcommand{\strike}[1]{\strikeThrough{#1}}
+% Note reference in the letter.
+\newcommand{\nt}[1]{\textsuperscript{\color{copper}\liningfont\bfseries #1}}
+% A performed passage: faint tint and bar in the passage's colour (the seven
+% colours of the study edition), recital number. Args: passage 1-7, label.
+\definecolor{tag1}{HTML}{3F7D3A}\definecolor{tag2}{HTML}{B8860B}
+\definecolor{tag3}{HTML}{2C7FB8}\definecolor{tag4}{HTML}{B03A5B}
+\definecolor{tag5}{HTML}{6A4C9C}\definecolor{tag6}{HTML}{3B4A5A}
+\definecolor{tag7}{HTML}{1F8A86}
+\newtcolorbox{recital}[2]{breakable, enhanced, colback=tag#1!9!white,
+  colframe=tag#1, boxrule=0pt, leftrule=1.6pt, arc=0pt, outer arc=0pt,
+  left=2.2mm, right=1.5mm, top=0.8mm, bottom=0.8mm,
+  before skip=0.5em, after skip=0.5em, parbox=false,
+  before upper={\noindent{\color{tag#1}\liningfont\bfseries\small #2}\enspace}}
+% Note: number, words from the letter, pronunciation (may be empty), text.
+\newcommand{\lnote}[4]{\par\noindent\hangindent=6mm\hangafter=1
+  \makebox[6mm][l]{\color{copper}\liningfont\bfseries #1}{\bfseries #2}%
+  \if\relax\detokenize{#3}\relax\else\ {\color{soft}[#3]}\fi\enspace #4\par}
+\newcommand{\tonight}{{\color{copper}\kickerfont Šovakar:}}
+\newcommand{\leftout}{{\color{copper}\kickerfont Neizpilda.}}
+
+% ------------------------------------------------------------ song texts
+\newcommand{\songfont}{\fontsize{11}{13.6}\selectfont\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\stanza}{\par\vspace{0.45em}}
+\newcommand{\songtext}[4]{\par\vspace{0.9em}\noindent
+  \makebox[7mm][l]{\color{copper}\liningfont\bfseries #1}{\large\bfseries #2}\par\nopagebreak
+  \noindent\hspace{7mm}{\itshape\color{soft}#3}\par\nopagebreak\vspace{0.35em}
+  {\leftskip=7mm #4\par}}
+
+\newcommand{\textheavy}{\fontsize{12.8}{16.2}\selectfont\setlength{\parskip}{0.4em plus 0.1em}}
+
+% Artist entry: name, role, country, text.
+\newcommand{\artist}[4]{\par\vspace{0.6em}
+  {\setlength{\parskip}{0pt}\noindent
+  {\large\bfseries #1}\enspace\kicker{#2 \textperiodcentered\ #3}\par\vspace{0.15em}
+  \noindent{\fontsize{11}{13.9}\selectfont #4\par}}}
+
+% Contents line: title, label.
+\newcommand{\tocline}[2]{\par\noindent #1\ \dotfill\
+  {\color{copper}\pageref{#2}}\par\vspace{0.75em}}
+
+% Programme line on the back cover: number, title, composer.
+\newcommand{\piece}[3]{\par\noindent
+  \makebox[7mm][l]{\color{copper}\liningfont\small #1}%
+  \adjustbox{max width=\dimexpr\linewidth-7mm\relax}{{\fontsize{13}{16}\selectfont\bfseries #2}\enspace
+  {\kickerfont\footnotesize\color{soft}#3}}\par\vspace{0.15em}}
+
+% Detailed programme (pages 4-5). A piece: number, title and composer on
+% one line, then a short note on where it comes from ...
+\newcommand{\dpiece}[4]{\par\vspace{0.45em}
+  {\setlength{\parskip}{0pt}\noindent
+  \makebox[8mm][l]{\color{copper}\liningfont\fontsize{14}{17}\selectfont #1}%
+  \adjustbox{max width=\dimexpr\linewidth-8mm\relax}{{\fontsize{14}{17}\selectfont\bfseries #2}\enspace
+  {\kickerfont\color{soft}#3}}\par\nopagebreak
+  {\leftskip=8mm\noindent\itshape\color{soft}#4\par}}\nopagebreak}
+% ... and the recital that follows it, right-aligned, in Dowland's spelling.
+\newcommand{\recit}[2][]{\par\nopagebreak
+  {\setlength{\parskip}{0pt}\raggedleft\itshape\fontsize{12}{14.5}\selectfont #2%
+  \if\relax\detokenize{#1}\relax\else\enspace{\upshape\color{copper}\liningfont\bfseries\small #1}\fi\par}}
+
+\begin{document}
+
+% ================================================================ 1  cover
+% The poster is 4:5, the page 1:1.414. Fill the height and trim the sides,
+% more on the left (wide margin) than on the right (logos).
+\global\brothemefalse
+\AddToShipoutPictureBG*{\AtPageLowerLeft{%
+  \begin{tikzpicture}[overlay]
+    \fill[dusk] (0,0) rectangle (148mm,210mm);
+    \node[anchor=south west, inner sep=0] at (-16mm,0)
+      {\includegraphics[height=210mm]{poster.jpeg}};
+  \end{tikzpicture}}}
+\null
+\clearpage
+
+% ================================================================ 2  RAA
+\global\brothemetrue
+\brosection{Radošā rūpnīca Veldze \textperiodcentered\ Rīga}{RAA}{sec:raa}
+
+RAA ir neatkarīga kultūras telpa radošajā rūpnīcā Veldze -- radošajā kvartālā
+Matīsa ielā 8, Rīgas centrā. Kopš durvju atvēršanas 2025.~gada 11.~jūlijā šeit
+notikušas izstādes, teātra izrādes, koncerti, dzejas lasījumi, darbnīcas,
+festivāli un visdažādākās tikšanās. Nosaukums ir saīsinājums no
+\textit{reductio ad absurdum}, un RAA nav jābūt skaļam, lai tevi sadzirdētu.
+
+Nekas no tā nebūtu iespējams bez tiem, kas mūs atbalstījuši: radošās rūpnīcas
+Veldze, kas deva RAA mājas, un māksliniekiem, brīvprātīgajiem, partneriem un
+skatītājiem, kas to piepildīja ar dzīvību. Esam dziļi pateicīgi ikvienam no
+jums.
+
+Šovakar notiek viens no pēdējiem RAA koncertiem Matīsa ielā~8 -- un, iespējams,
+pats pēdējais. Paldies, ka pavadāt to kopā ar mums.
+
+\vfill
+\begin{center}
+  \raisebox{-0.5\height}{\includegraphics[height=11mm]{VeldzeLogoBlack.pdf}}%
+  \hspace{7mm}%
+  \raisebox{-0.5\height}{\includegraphics[height=16mm]{raa_logo_black.pdf}}%
+  \hspace{7mm}%
+  \raisebox{-0.5\height}{\includegraphics[height=11mm]{location_of_raa.pdf}}\par
+  \vspace{0.9em}
+  {\small\color{soft}raa.space \enspace\textperiodcentered\enspace @raa\_riga
+  \enspace\textperiodcentered\enspace Matīsa iela 8, Rīga}
+\end{center}
+\clearpage
+
+% ================================================================ 3  contents
+\brosection{2026.~gada 4.~decembris \textperiodcentered\ RAA kultūras telpa}{Saturs}{sec:contents}
+
+\vspace{0.6em}
+{\large
+\tocline{Programma}{sec:programme}
+\tocline{Par māksliniekiem}{sec:artists}
+\tocline{Par programmu}{sec:about}
+\tocline{Džons Daulends, lutnists}{sec:dowland}
+\tocline{Instruments un temperācija}{sec:instrument}
+\tocline{Agrīnā jaunangļu valoda}{sec:op}
+\tocline{Vēstule no Nirnbergas}{sec:letter}
+\tocline{Dziesmu teksti}{sec:songs}
+}
+
+\clearpage
+
+% ================================================================ 4  programme in detail
+\brosection{2026.~gada 4.~decembris \textperiodcentered\ 19.00}{Programma}{sec:programme}
+
+\dpiece{1}{O sweet woods, the delight of solitarinesse}{Dowland}{The Second Booke of Songs or Ayres, Londona, 1600}
+\recit[1.1--1.2]{Ryght honorable \dots\ Fiften yeares since \dots}
+\dpiece{2}{Flat Pavan}{John Johnson}{Karalienes lutnista pavāna; viņa amatu Daulends tik ļoti vēlējās}
+\recit[2.1]{And accordinge as I desired \dots}
+\dpiece{3}{The Honie-suckle}{Holborne}{Pavans, Galliards, Almains, Londona, 1599}
+\recit[2.2]{When I cam to the Duke of Brunswicke \dots}
+\dpiece{4}{The Fairie-round}{Holborne}{Londona, 1599; kopš 1977.~gada arī Voyager zelta platē}
+\recit[2.3]{From thenc I went \dots\ to Florence}
+\dpiece{5}{Fine Knacks for Ladies}{Dowland}{Ceļojoša tirgoņa dziesma; The Second Booke, 1600}
+\recit[3.1]{For I hard that Her Majestie \dots}
+\dpiece{6}{Can She Excuse}{Morley, after Dowland}{Daulenda galjarda Eseksas grāfam; Morlija Consort Lessons, 1599}
+\recit[3.2]{So in farther talke we spake of preists \dots}
+\dpiece{7}{Clear or Cloudy}{Dowland}{The Second Booke, 1600}
+\recit[4]{And on evenynge I was walkinge upon the piazzo \dots}
+\dpiece{8}{Lasso vita mia}{Dowland}{Viena no viņa retajām itāļu dziesmām; A Pilgrimes Solace, 1612}
+\recit[5]{Then in time passing on Mr.\ Johnson died \dots}
+\dpiece{9}{Come Again, Sweet Love Doth Now Invite}{Dowland}{The First Booke of Songes or Ayres, 1597}
+\recit[6.1]{After my departure \dots}
+\dpiece{10}{Semper Dowland, semper dolens}{Dowland}{Vienmēr Daulends, vienmēr skumjš; Lachrimae, 1604}
+\recit[6.2]{God He knoweth \dots}
+\dpiece{11}{In Darkness Let Me Dwell}{Dowland}{Viņa tumšākā dziesma; A Musicall Banquet, 1610}
+\recit[7]{If it pleasde your honor \dots}
+\dpiece{12}{Weep You No More, Sad Fountains}{Dowland}{The Third and Last Booke, 1603}
+\dpiece{13}{Celeste Giglio}{Fabritio Caroso}{Romas deju meistara baleto, iespiests Venēcijā}
+
+\vfill
+{\small\color{soft}Recitāli ir fragmenti no Daulenda vēstules seram Robertam
+Sesilam (sk.~\pageref{sec:letter}.~lpp.). Īpašs paldies Vorenam Rašeram (Warren
+Rusher), kurš palīdzēja ar recitāliem oriģinālajā izrunā, un Kasparam
+Putriņam, kurš uzbūvēja klavesīnu. Klavesīns noskaņots ceturtdaļkomata
+vidējtoņa temperācijā (\pageref{sec:instrument}.~lpp.).\par}
+\clearpage
+
+% ================================================================ 5  artists
+\global\nofootertrue
+\enlargethispage{9mm}
+\brosection{Balss \textperiodcentered\ vijole \textperiodcentered\ klavesīns \textperiodcentered\ vārds}{Par māksliniekiem}{sec:artists}
+\textheavy
+
+\artist{Karolina Parmas}{Soprāns}{Lietuva}{%
+Karolina Parmas ir lietuviešu soprāns un baroka operas dziedātāja, kuru īpaši
+aizrauj kamerdziesmu repertuārs. Viņai patīk mākslinieciski meklējumi -- senās
+mūzikas patiesums un emocionālais dziļums, kur tīrība, pāri visai virtuozajai
+uguņošanai, ir stāstījuma kodols un būtība. Viņa dzied baroka operas ansamblī
+Lieto Fine, ar kuru RAA uzstājās Filidora komiskajā operā „Kurpnieks Blēzs”
+(\work{Blaise le savetier}).}
+
+\artist{Laura Šarova}{Vijole}{Latvija}{%
+Laura Šarova ir lektore un baroka vijoles klases vadītāja Jāzepa Vītola
+Latvijas Mūzikas akadēmijas Senās mūzikas katedrā, kā arī senās mūzikas
+ansambļa Concerto Riga dibinātāja un mākslinieciskā vadītāja. Viņa uzstājusies
+Baltijas valstīs, Skandināvijā un citviet Eiropā, tostarp Ķelnes filharmonijā
+ar ansambli Cordevento, un kā koncertmeistare vadījusi tādus baroka orķestrus
+kā Collegium Musicum Riga. Ar Concerto Riga viņa iepazīstina ar baroka mūziku
+jaunu publiku, nesen -- kā muzikālā vadītāja baroka mūzikas vizuālajā teātrī
+„Dievs pamet Johanu: dzīve turpinās”, režisors Helias Dzimoulakis.}
+
+\artist{Jana Zariņa}{Klavesīns}{Latvija}{%
+Jana Zariņa ir vēsturisko taustiņinstrumentu spēlētāja un skaņu māksliniece,
+kuras darbība aptver seno mūziku, laikmetīgo improvizāciju, elektroakustisku
+performanci un starpdisciplināru mākslu. Vēsturiskos taustiņinstrumentus viņa
+studējusi pie Marko Menkoboni Itālijā. Viņa ir RAA mākslinieciskā vadītāja.}
+
+\artist{Leonhard Horstmeyer}{Aktieris}{Vācija}{%
+Leonhard Horstmeyer ir teorētiskais fiziķis un matemātiķis. Doktora grādu viņš
+ieguvis Maksa Planka institūtā Leipcigā un pētījis statistisko tīklu teoriju un
+dimensiju samazināšanu. Kā mākslinieciskais pētnieks mūzikas universitātē Vīnē
+viņš pētīja kustību un kora diriģēšanu un to notāciju. Viņš ir RAA komandas
+dalībnieks. Šovakar viņš aizdod savu balsi Džonam Daulendam.}
+\clearpage
+\global\nofooterfalse
+
+% ================================================================ 6  about the programme
+\global\nofootertrue
+\enlargethispage{9mm}
+\brosection{Četri simti gadu}{Par programmu}{sec:about}
+\textheavy
+
+Šogad senās mūzikas pasaule atzīmē četrsimt gadus kopš Džona Daulenda
+(ap~1563--1626) nāves -- angļu lutnista un komponista, kura dziesmas par
+mīlestību, vientulību un skumjām nekad nav īsti apklusušas.
+
+Vakars veidots ap Džona Daulenda dziesmām. Tām līdzās skan viņa laikabiedru
+Džona Džonsona, Entonija Holborna un Tomasa Morlija instrumentālie skaņdarbi,
+kā arī itāļu deju meistara Fabricio Karozo deja.
+
+Dramaturģisko pavedienu veido vēstule. 1595.~gada 10.~novembrī Nirnbergā, pēc
+ceļojuma, kas Itālijā bija pieņēmis bīstamu pavērsienu, Daulends rakstīja
+seram Robertam Sesilam, vienam no ietekmīgākajiem vīriem Elizabetes~I
+valdībā. Starp skaņdarbiem izskan septiņi tās fragmenti agrīnajā jaunangļu
+valodā: viņa ambīcijas, vilšanās, vientulība un ilgas tikt pieņemtam, turklāt
+katra rinda rūpīgi izvēlēta, lai atgūtu Sesila labvēlību. Zem tā visa slēpjas
+vēl trešais slānis: vēstule ir arī izlūkziņojums, kurā nosaukti vārdi un
+nodots tālāk viss, ko viņš dzirdējis par sazvērestībām pret karalieni.
+Fragmenti lielākoties seko vēstules secībai, ar vienu izņēmumu.
+
+Daulends uzrunā teātra publiku, taču patiesībā viņš teatrālā veidā uzrunā
+Sesilu. Ir vērts ieklausīties dažās saiknēs. \work{Flat Pavan} sarakstījis
+Džons Džonsons, karalienes lutnists, kura nāve 1594.~gadā atbrīvoja amatu, ko
+Daulends tik ļoti vēlējās, bet nedabūja. \work{Can She Excuse} ir paša Daulenda
+galjarda Morlija aranžējumā jauktam konsortam, iespiesta 1599.~gadā. Un
+\work{Semper Dowland, semper dolens} -- „vienmēr Daulends, vienmēr skumjš” --
+ir devīze, ko viņš izveidoja no sava vārda.
+\clearpage
+\global\nofooterfalse
+
+% ================================================================ 7  Dowland I
+\brosection{Ap~1563--1626}{Džons Daulends, lutnists}{sec:dowland}
+\textheavy
+
+Džons Daulends dzimis 1563.~gadā, visticamāk, Londonā; par viņa ģimeni un
+pirmajiem skolotājiem nav zināms gandrīz nekas. 1580.~gadā, ap septiņpadsmit
+gadu vecumu, viņš devās uz Parīzi sera Henrija Kobema, Elizabetes~I sūtņa
+Francijas galmā, dienestā. Tur, kā viņš vēlāk atzinās, angļu katoļu loks
+piepildīja viņa galvu ar „daudzām muļķīgām idejām par reliģiju”, un viņš
+pārgāja katoļticībā.
+
+Atgriezies Anglijā, viņš kļuva slavens kā lutnists. 1588.~gadā viņš Oksfordā
+ieguva mūzikas bakalaura grādu, un 1590.~gadu sākumā jau spēlēja karalienes
+priekšā. Lutna bija laikmeta instruments -- vienlaikus solo instruments, balss
+pavadītāja un ikvienas izglītotas mājsaimniecības neatņemama sastāvdaļa --, un
+Daulends bija tās izcilākais spēlētājs.
+
+1594.~gadā nomira karalienes lutnists Džons Džonsons, un Daulends pieteicās uz
+viņa vietu, „uzskatīdams sevi par cienīgāko kandidātu”. Viņam bija labi draugi
+galmā, un tomēr amatu viņš nedabūja. Viņš turēja aizdomās, ka pie vainas ir
+viņa reliģija.
+
+Tāpēc viņš pameta Angliju. Vispirms viņš devās pie Braunšveigas hercoga uz
+Volfenbiteli, tad pie Hesenes landgrāfa Morica uz Kaseli; abi viņu sirsnīgi
+uzņēma un apbēra ar dāvanām. No turienes viņš šķērsoja Alpus, iecerējis Romā
+mācīties pie madrigālista Lukas Marencio. Viņš sasniedza Venēciju un pēc tam
+Florenci, kur spēlēja lielhercoga priekšā. Florencē ceļojums pieņēma drūmāku
+pavērsienu: par to viņš stāsta vēstulē, kas ir šī vakara centrā.
+\clearpage
+
+% ================================================================ 8  Dowland II
+\kicker{Semper Dowland, semper dolens}\par\vspace{0.8em}
+
+Daulends bija atpakaļ Anglijā 1597.~gadā, kad izdeva \work{The First Booke of
+Songes or Ayres}. Tā kļuva par vienu no sava laika visvairāk pārizdotajām
+mūzikas grāmatām, tomēr amatu galmā viņam joprojām nesagādāja. 1598.~gadā
+viņš kļuva par Dānijas karaļa Kristiāna~IV lutnistu un piederēja pie Dānijas
+galma vislabāk atalgotajiem kalpotājiem. Dānijā tapa \work{The Second Booke}
+(1600), \work{The Third and Last Booke} (1603) un \work{Lachrimae, or Seaven
+Teares} (1604): septiņas pavānas violām un lutnai, veidotas uz viņa
+slavenākās melodijas -- dziesmas, ko pazīstam kā \work{Flow, my tears}.
+
+1606.~gadā Kristiāns viņu atlaida, un viņš atgriezās Londonā. Tikai
+1612.~gadā, Džeimsa~I laikā, viņu beidzot iecēla par vienu no karaļa
+lutnistiem. Viņš nomira Londonā 1626.~gada sākumā un 20.~februārī tika
+apglabāts Sv.~Annas baznīcā Blekfraiersā.
+
+Daulends padarīja melanholiju par savu zīmolu: dziesmu tekstos, pavānā ar
+nosaukumu \work{Semper Dowland, semper dolens}, vārdu spēlē ar paša uzvārdu.
+Tas atbilda laikmetam, kas melanholiju cienīja kā domājošu un apdāvinātu
+cilvēku temperamentu. Tomēr vēstule rāda, ka skumjas nebija tikai poza. Šeit
+ir cilvēks, kurš „no sirds” raudāja par savu likteni, kurš uzskatīja sevi par
+nenovērtētu un kurš vienā teikumā spēja būt lepns, nemierīgs un pateicīgs.
+
+\clearpage
+
+% ================================================================ 11  instrument
+\brosection{Ceturtdaļkomata vidējtoņa skaņojums}{Instruments un temperācija}{sec:instrument}
+\textheavy
+
+Baloži savij savas baltās spalvas ar lauru dziļo zaļumu, atsaucot atmiņā
+16.~gadsimta Venēcijas instrumentu būves garu. Iedvesmojoties no Venēcijas
+instrumentu būves vēsturiskajiem principiem, šis instruments tika iecerēts,
+lai godinātu ceturtdaļkomata vidējtoņa temperācijas smalkās harmoniskās
+attiecības, īpaši tai raksturīgās tonalitātes ar diviem diēziem. Ideja radās
+atklāsmes brīdī -- pieaugot izpratnei par to, kā tā strukturālie principi
+varētu iemiesot un saglabāt šīs skaņošanas sistēmas trauslo līdzsvaru.
+
+\par\vspace{0.6em}\noindent\hfill{\small\color{soft}Kaspars Putriņš}\par
+
+\subhead{Meistars}
+Kaspars Putriņš, kurš uzbūvēja šovakar dzirdamo klavesīnu, ir latviešu
+instrumentu meistars, kurš kopš 2008.~gada pēta un būvē dažādu laikmetu stīgu
+taustiņinstrumentus. Viņa darbnīcā rekonstruēti instrumenti no pašiem to
+pirmsākumiem: viduslaiku klavisimbals pēc 15.~gadsimta skicēm, kas skan Ilzes
+Bertrānas ierakstā \work{Codex Faenza}, un cembalo d'amore pēc Johana Matesona
+zīmējumiem, pasūtīts Igaunijā. Viņš strādā arī kā skaņu inženieris un
+producents.
+\clearpage
+
+% ================================================================ 12  OP
+\global\nofootertrue
+\enlargethispage{10mm}
+\brosection{Kā skanēja Daulends}{Agrīnā jaunangļu valoda}{sec:op}
+\textheavy\fontsize{12}{15}\selectfont
+
+Daulends rakstīja agrīnajā jaunangļu valodā (\textit{Early Modern English}) --
+Šekspīra un karaļa Džeimsa Bībeles valodā. Tās vārdi lielākoties ir mūsējie,
+skanējums -- ne. Šovakar recitāli skan oriģinālajā izrunā jeb OP
+(\textit{Original Pronunciation}): rekonstrukcijā tam, kā angļu valoda skanēja
+ap 1600.~gadu.
+
+Liecības nāk no vairākiem avotiem: no 16. un 17.~gadsimta pareizrakstības
+reformatoru un gramatiķu aprakstiem, no atskaņām un vārdu spēlēm, kas mūsdienās
+vairs nedarbojas, un no to rakstītāju rakstības, kuri, tāpat kā Daulends,
+lielākoties rakstīja tā, kā runāja. Vēstulē viņš raksta \textit{sarvant}, nevis
+\textit{servant}, \textit{hard}, nevis \textit{heard}, un \textit{hartely},
+nevis \textit{heartily}. Skaņa „ar” saglabājusies vēl šodien vārdos
+\textit{clerk} un \textit{Derby}.
+
+Dažas OP iezīmes, ko jūs dzirdēsiet:
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\setlength{\topsep}{0.2em}
+\item \textit{r} izrunā aiz patskaņiem, kā lielā daļā Anglijas rietumu, Īrijā vai
+  Ziemeļamerikā: \textit{lord}, \textit{heart}, \textit{servant};
+\item galotnes, piemēram, \textit{-tion}, var izrunāt divās zilbēs:
+  \textit{religi-on}, \textit{conversati-on};
+\item \textit{i} un \textit{y} patskanis ir zemāks un zemnieciskāks, tuvāk
+  „a-ī”: \textit{my}, \textit{time}, \textit{die};
+\item patskaņi kopumā ir garāki, izstieptāki;
+\item \textit{wh} vārdos \textit{who}, \textit{what} vai \textit{which} izrunā ar
+  elpas izpūtienu, līdzīgi pūces saucienam;
+\item Daulends raksta \textit{on}, nevis \textit{one}, un \textit{onc}, nevis
+  \textit{once}: abus izrunā bez mūsdienu sākuma \textit{w}, tuvu „oun” un
+  „ouns”.
+\end{itemize}
+
+OP pēdējās divās desmitgadēs atgriezusies uz skatuves, slavenāk -- Šekspīra
+teātrī Globe, un bieži tā skan mazāk kā muzeja eksponāts un vairāk kā
+reģionālu akcentu saime: zemnieciskāka, ātrāka un tuvāka ausij nekā ierastā
+„šekspīriskā” balss.
+
+Sirsnīgs paldies Vorenam Rašeram (Warren Rusher) par palīdzību ar OP.
+\clearpage
+\global\nofooterfalse
+
+% ================================================================ letter, notes
+\input{doulande/brochure-letter-lv}
+\clearpage
+
+% ================================================================ song texts
+\input{doulande/brochure-songs-lv}
+\clearpage
+
+% ================================================================ 13  back cover
+\global\brothemefalse
+\AddToShipoutPictureBG*{\AtPageLowerLeft{%
+  \begin{tikzpicture}[overlay]
+    \shade[upper left=sage, upper right=mist, lower left=mist, lower right=dusk]
+      (0,0) rectangle (148mm,210mm);
+    % strings on the outer (left) edge, mirroring the front cover
+    \begin{scope}[xshift=148mm, xscale=-1]
+      \foreach \x in {6,9,11,15,17,21}
+        \draw[copper, line width=0.5pt] (148mm-\x mm,0) -- (148mm-\x mm,210mm);
+    \end{scope}
+    % diagonal strings across the head, as on the poster
+    \foreach \y/\r in {178/203, 183/206, 189/209.5, 196/214}
+      \draw[copper, line width=0.5pt] (0,\y mm) -- (148mm,\r mm);
+    \draw[copper, line width=0.5pt] (88mm,191mm) -- (88mm,196mm);
+  \end{tikzpicture}}}
+\normalsize
+\newgeometry{top=33mm,bottom=11mm,inner=12mm,outer=30mm}
+\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}
+\noindent\kicker{2026.~gada 4.~decembris \textperiodcentered\ 19.00}\par\vspace{0.3em}
+\noindent{\fontsize{26}{29}\selectfont\bfseries Programma}\label{sec:programme-glance}\par
+\vspace{0.4em}\noindent{\color{copper}\rule{22mm}{0.7pt}}\par\vspace{1.0em}
+
+\piece{1}{O sweet woods, the delight of solitarinesse}{John Dowland}
+\piece{2}{Flat Pavan}{John Johnson}
+\piece{3}{The Honie-suckle}{Anthony Holborne}
+\piece{4}{The Fairie-round}{Anthony Holborne}
+\piece{5}{Fine Knacks for Ladies}{John Dowland}
+\piece{6}{Can She Excuse}{Thomas Morley, after Dowland}
+\piece{7}{Clear or Cloudy}{John Dowland}
+\piece{8}{Lasso vita mia}{John Dowland}
+\piece{9}{Come Again, Sweet Love Doth Now Invite}{John Dowland}
+\piece{10}{Semper Dowland, semper dolens}{John Dowland}
+\piece{11}{In Darkness Let Me Dwell}{John Dowland}
+\piece{12}{Weep You No More, Sad Fountains}{John Dowland}
+\piece{13}{Celeste Giglio}{Fabritio Caroso}
+
+\vfill
+{\footnotesize\setlength{\parskip}{0pt}Starp skaņdarbiem -- recitāli no Džona
+Daulenda vēstules seram Robertam Sesilam, Nirnberga, 1595.~gada
+10.~novembris.\par\vspace{0.3em}
+\color{soft}Karolina Parmas, soprāns \textperiodcentered\ Laura Šarova, vijole
+\textperiodcentered\ Jana Zariņa, klavesīns* \textperiodcentered\ Leonhard
+Horstmeyer, aktieris\par\vspace{0.3em}
+*\,Noskaņots ceturtdaļkomata vidējtoņa temperācijā.\par\vspace{0.3em}
+RAA kultūras telpa \textperiodcentered\ Matīsa iela 8, Rīga\par}
+\restoregeometry
+
+\end{document}
