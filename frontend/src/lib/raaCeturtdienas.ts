@@ -63,6 +63,8 @@ export const CETURTDIENAS_MONTHS: CeturtdienasMonth[] = [
     thursdays: [
       planned('2026-12-03', 'raa-ceturtdienas-dec-03'),
       planned('2026-12-10', 'raa-ceturtdienas-dec-10'),
+      // Special Saturday edition: RAA Saturtdienas
+      { iso: '2026-12-12', day: 12, slug: 'raa-saturtdienas-dec-12', itemKey: 'raaSaturtdienasDec12' },
       planned('2026-12-17', 'raa-ceturtdienas-dec-17'),
       empty('2026-12-24'),
       empty('2026-12-31'),

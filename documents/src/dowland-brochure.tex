@@ -4,7 +4,7 @@
 %    1  cover (the poster)
 %    2  RAA, thanks, sponsors
 %    3  contents
-%    4  programme in detail (pieces and readings)
+%  4-5  programme in detail (pieces and recitals)
 %    5  about the artists
 %    6  about the programme
 %  7-8  John Dowland, lutenist
@@ -26,21 +26,25 @@
 %
 % Build (LuaLaTeX, run twice for the page references), from documents/:
 %   cd src && lualatex -output-directory=../out/doulande dowland-brochure.tex
-\documentclass[10pt,twoside]{article}
+\documentclass[twoside]{article}
+\usepackage[fontsize=15pt]{scrextend}
 
 \usepackage[paperwidth=148mm,paperheight=210mm,
-  top=18mm,bottom=27mm,inner=16mm,outer=25mm]{geometry}
+  top=8mm,bottom=27mm,inner=6mm,outer=19mm]{geometry}
 \usepackage{fontspec}
 \setmainfont{EBGaramond}[Extension=.otf, UprightFont=*-Regular, ItalicFont=*-Italic,
   BoldFont=*-SemiBold, BoldItalicFont=*-SemiBoldItalic, Numbers=OldStyle]
 \newfontfamily\liningfont{EBGaramond}[Extension=.otf, UprightFont=*-Regular,
-  BoldFont=*-SemiBold, Numbers=Lining]
+  BoldFont=*-SemiBold, ItalicFont=*-Italic, BoldItalicFont=*-SemiBoldItalic, Numbers=Lining]
 \usepackage{microtype}
 \usepackage{xcolor}
 \usepackage{graphicx}
+\usepackage{adjustbox}
 \usepackage{tikz}
 \usetikzlibrary{shadings}
 \usepackage{eso-pic}
+\usepackage[most]{tcolorbox}
+\usepackage{lua-ul}
 \usepackage[hidelinks,pdftitle={Dowland: A Letter from Nuremberg},
   pdfauthor={RAA Cultural Space}]{hyperref}
 
@@ -48,7 +52,7 @@
 
 \linespread{1.08}
 \setlength{\parindent}{1.1em}
-\setlength{\parskip}{0pt}
+\setlength{\parskip}{0.5em plus 0.15em}
 \setlength{\emergencystretch}{1.5em}
 \raggedbottom
 \pagestyle{empty}
@@ -70,6 +74,8 @@
 
 % ------------------------------------------------------------ theme
 \newif\ifbrotheme
+% Leave out page number and running title (strings stay), for a full page.
+\newif\ifnofooter
 \newcommand{\runningtitle}{Dowland \textperiodcentered\ A Letter from Nuremberg}
 % Vertical strings, measured from the outer edge of the page.
 \newcommand{\strings}{%
@@ -88,28 +94,32 @@
       (0,0) rectangle (148mm,210mm);
     \ifodd\value{page}
       \begin{scope}\strings\footstrings\end{scope}
+      \ifnofooter\else
       \node[anchor=south east, inner sep=0, text=copper]
-        at (123mm,19mm) {\small\thepage};
+        at (129mm,19mm) {\small\thepage};
       \node[anchor=south west, inner sep=0, text=soft]
-        at (16mm,19mm) {\kickerfont\scriptsize\runningtitle};
+        at (6mm,19mm) {\kickerfont\scriptsize\runningtitle};
+      \fi
     \else
       \begin{scope}[xshift=148mm, xscale=-1]\strings\footstrings\end{scope}
+      \ifnofooter\else
       \node[anchor=south west, inner sep=0, text=copper]
-        at (25mm,19mm) {\small\thepage};
+        at (19mm,19mm) {\small\thepage};
       \node[anchor=south east, inner sep=0, text=soft]
-        at (132mm,19mm) {\kickerfont\scriptsize\runningtitle};
+        at (142mm,19mm) {\kickerfont\scriptsize\runningtitle};
+      \fi
     \fi
   \end{tikzpicture}}\fi}
 
 % ------------------------------------------------------------ type
 % Letter-spaced small capitals, as in the poster's subtitle.
 \newcommand{\kickerfont}{\addfontfeatures{LetterSpace=9}\scshape}
-\newcommand{\kicker}[1]{{\kickerfont\small\color{copper}#1}}
+\newcommand{\kicker}[1]{{\kickerfont\fontsize{14}{17}\selectfont\addfontfeatures{LetterSpace=6}\color{copper}#1}}
 % Section opening: kicker, title, short copper rule; label for the contents.
 \newcommand{\brosection}[3]{%
-  \par\noindent\kicker{#1}\par\vspace{0.35em}
-  \noindent{\fontsize{22}{25}\selectfont\bfseries #2}\label{#3}\par\vspace{0.4em}
-  \noindent{\color{copper}\rule{22mm}{0.6pt}}\par\vspace{1.1em}}
+  \par{\setlength{\parskip}{0pt}\noindent\kicker{#1}\par\vspace{0.25em}
+  \noindent{\fontsize{24}{27}\selectfont\bfseries #2}\label{#3}\par\vspace{0.1em}
+  \noindent{\color{copper}\rule{22mm}{0.6pt}}\par}\vspace{0.3em}}
 \newcommand{\subhead}[1]{\par\vspace{0.8em}\noindent{\bfseries\large #1}\par\vspace{0.2em}}
 % Indented quotation in the margin colour.
 \newcommand{\pull}[2]{\par\vspace{0.7em}{\leftskip=1.6em\rightskip=1.6em
@@ -119,12 +129,47 @@
 % Still to be confirmed or written.
 \newcommand{\tbc}[1]{{\color{copper}\itshape[#1]}}
 \newcommand{\work}[1]{\textit{#1}}
+% Two text sizes: 15pt (class size) for RAA, programme and artists; this
+% slightly smaller one for the text-heavy sections.
+% ------------------------------------------------------------ the letter
+\newcommand{\letterfont}{\fontsize{11}{13.3}\selectfont\setlength{\parskip}{0.3em}\setlength{\parindent}{0pt}}
+\newcommand{\notefont}{\fontsize{10.5}{13}\selectfont\setlength{\parskip}{0.3em}\setlength{\parindent}{0pt}}
+\newcommand{\strike}[1]{\strikeThrough{#1}}
+% Note reference in the letter.
+\newcommand{\nt}[1]{\textsuperscript{\color{copper}\liningfont\bfseries #1}}
+% A performed passage: faint tint and bar in the passage's colour (the seven
+% colours of the study edition), recital number. Args: passage 1-7, label.
+\definecolor{tag1}{HTML}{3F7D3A}\definecolor{tag2}{HTML}{B8860B}
+\definecolor{tag3}{HTML}{2C7FB8}\definecolor{tag4}{HTML}{B03A5B}
+\definecolor{tag5}{HTML}{6A4C9C}\definecolor{tag6}{HTML}{3B4A5A}
+\definecolor{tag7}{HTML}{1F8A86}
+\newtcolorbox{recital}[2]{breakable, enhanced, colback=tag#1!9!white,
+  colframe=tag#1, boxrule=0pt, leftrule=1.6pt, arc=0pt, outer arc=0pt,
+  left=2.2mm, right=1.5mm, top=0.8mm, bottom=0.8mm,
+  before skip=0.5em, after skip=0.5em, parbox=false,
+  before upper={\noindent{\color{tag#1}\liningfont\bfseries\small #2}\enspace}}
+% Note: number, words from the letter, pronunciation (may be empty), text.
+\newcommand{\lnote}[4]{\par\noindent\hangindent=6mm\hangafter=1
+  \makebox[6mm][l]{\color{copper}\liningfont\bfseries #1}{\bfseries #2}%
+  \if\relax\detokenize{#3}\relax\else\ {\color{soft}[#3]}\fi\enspace #4\par}
+\newcommand{\tonight}{{\color{copper}\kickerfont Tonight:}}
+\newcommand{\leftout}{{\color{copper}\kickerfont Not performed.}}
+
+% ------------------------------------------------------------ song texts
+\newcommand{\songfont}{\fontsize{11}{13.6}\selectfont\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\stanza}{\par\vspace{0.45em}}
+\newcommand{\songtext}[4]{\par\vspace{0.9em}\noindent
+  \makebox[7mm][l]{\color{copper}\liningfont\bfseries #1}{\large\bfseries #2}\par\nopagebreak
+  \noindent\hspace{7mm}{\itshape\color{soft}#3}\par\nopagebreak\vspace{0.35em}
+  {\leftskip=7mm #4\par}}
+
+\newcommand{\textheavy}{\fontsize{12.8}{16.2}\selectfont\setlength{\parskip}{0.4em plus 0.1em}}
 
 % Artist entry: name, role, country, text.
-\newcommand{\artist}[4]{\par\vspace{0.9em}\noindent
-  {\large\bfseries #1}\par\vspace{0.05em}\noindent
-  \kicker{#2 \textperiodcentered\ #3}\par\vspace{0.3em}
-  \noindent #4\par}
+\newcommand{\artist}[4]{\par\vspace{0.6em}
+  {\setlength{\parskip}{0pt}\noindent
+  {\large\bfseries #1}\enspace\kicker{#2 \textperiodcentered\ #3}\par\vspace{0.15em}
+  \noindent{\fontsize{11}{13.9}\selectfont #4\par}}}
 
 % Contents line: title, label.
 \newcommand{\tocline}[2]{\par\noindent #1\ \dotfill\
@@ -133,16 +178,21 @@
 % Programme line on the back cover: number, title, composer.
 \newcommand{\piece}[3]{\par\noindent
   \makebox[7mm][l]{\color{copper}\liningfont\small #1}%
-  \parbox[t]{\dimexpr\linewidth-7mm\relax}{\raggedright
-  {\bfseries #2}\\[-0.1em]{\kickerfont\footnotesize\color{soft}#3}}\par\vspace{0.42em}}
+  \adjustbox{max width=\dimexpr\linewidth-7mm\relax}{{\fontsize{13}{16}\selectfont\bfseries #2}\enspace
+  {\kickerfont\footnotesize\color{soft}#3}}\par\vspace{0.15em}}
 
-% Detailed programme: a piece on one line, composer to the right ...
-\newcommand{\dpiece}[3]{\par\vspace{0.3em}\noindent
-  \makebox[7mm][l]{\color{copper}\liningfont\small #1}%
-  {\bfseries #2}\hfill{\kickerfont\footnotesize\color{soft}#3}\par}
-% ... and a reading between pieces: incipit in Dowland's spelling.
-\newcommand{\reading}[1]{\par\vspace{0.15em}\noindent\hspace{7mm}%
-  {\small\color{soft}Reading\enspace}{\small\itshape #1}\par\vspace{0.15em}}
+% Detailed programme (pages 4-5). A piece: number, title and composer on
+% one line, then a short note on where it comes from ...
+\newcommand{\dpiece}[4]{\par\vspace{0.45em}
+  {\setlength{\parskip}{0pt}\noindent
+  \makebox[8mm][l]{\color{copper}\liningfont\fontsize{14}{17}\selectfont #1}%
+  \adjustbox{max width=\dimexpr\linewidth-8mm\relax}{{\fontsize{14}{17}\selectfont\bfseries #2}\enspace
+  {\kickerfont\color{soft}#3}}\par\nopagebreak
+  {\leftskip=8mm\noindent\itshape\color{soft}#4\par}}\nopagebreak}
+% ... and the recital that follows it, right-aligned, in Dowland's spelling.
+\newcommand{\recit}[2][]{\par\nopagebreak
+  {\setlength{\parskip}{0pt}\raggedleft\itshape\fontsize{12}{14.5}\selectfont #2%
+  \if\relax\detokenize{#1}\relax\else\enspace{\upshape\color{copper}\liningfont\bfseries\small #1}\fi\par}}
 
 \begin{document}
 
@@ -180,7 +230,6 @@ perhaps the very last. Thank you for spending it with us.
 
 \vfill
 \begin{center}
-  \kicker{With the support of}\par\vspace{0.9em}
   \raisebox{-0.5\height}{\includegraphics[height=11mm]{VeldzeLogoBlack.pdf}}%
   \hspace{7mm}%
   \raisebox{-0.5\height}{\includegraphics[height=16mm]{raa_logo_black.pdf}}%
@@ -201,114 +250,127 @@ perhaps the very last. Thank you for spending it with us.
 \tocline{About the Artists}{sec:artists}
 \tocline{About the Programme}{sec:about}
 \tocline{John Dowland, Lutenist}{sec:dowland}
-\tocline{A Letter from Nuremberg}{sec:letter}
 \tocline{The Instrument and Temperament}{sec:instrument}
-\tocline{Original Pronunciation: Early Modern English}{sec:op}
+\tocline{Early Modern English}{sec:op}
+\tocline{A Letter from Nuremberg}{sec:letter}
+\tocline{Song Texts}{sec:songs}
 }
 
-\vfill
-\pull{Dowland to thee is dear, whose heavenly touch\\
-Upon the lute doth ravish human sense.}{Richard Barnfield, 1598}
-\vspace{4mm}
 \clearpage
 
 % ================================================================ 4  programme in detail
 \brosection{4 December 2026 \textperiodcentered\ 19.00}{Programme}{sec:programme}
 
-\dpiece{1}{O sweet woods, the delight of solitarinesse}{Dowland}
-\reading{Ryght honorable \dots\ Fiften yeares since \dots}
-\dpiece{2}{Flat Pavan}{John Johnson}
-\reading{And accordinge as I desired \dots}
-\dpiece{3}{The Honie-suckle}{Holborne}
-\reading{When I cam to the Duke of Brunswicke \dots}
-\dpiece{4}{The Fairie-round}{Holborne}
-\reading{From thenc I went \dots\ to Florence}
-\dpiece{5}{Fine Knacks for Ladies}{Dowland}
-\reading{For I hard that Her Majestie \dots}
-\dpiece{6}{Can She Excuse}{Morley, after Dowland}
-\reading{So in farther talke we spake of preists \dots}
-\dpiece{7}{Clear or Cloudy}{Dowland}
-\reading{And on evenynge I was walkinge upon the piazzo \dots}
-\dpiece{8}{Lasso vita mia}{Dowland}
-\reading{Then in time passing on Mr.\ Johnson died \dots}
-\dpiece{9}{Come Again, Sweet Love Doth Now Invite}{Dowland}
-\reading{After my departure \dots}
-\dpiece{10}{Semper Dowland, semper dolens}{Dowland}
-\reading{God He knoweth \dots}
-\dpiece{11}{In Darkness Let Me Dwell}{Dowland}
-\reading{If it pleasde your honor \dots}
-\dpiece{12}{Weep You No More, Sad Fountains}{Dowland}
-\dpiece{13}{Celeste Giglio}{Fabritio Caroso}
+\dpiece{1}{O sweet woods, the delight of solitarinesse}{Dowland}{The Second Booke of Songs or Ayres, London 1600}
+\recit[1.1--1.2]{Ryght honorable \dots\ Fiften yeares since \dots}
+\dpiece{2}{Flat Pavan}{John Johnson}{A lute pavan by the Queen's lutenist, whose post Dowland wanted}
+\recit[2.1]{And accordinge as I desired \dots}
+\dpiece{3}{The Honie-suckle}{Holborne}{Pavans, Galliards, Almains, London 1599}
+\recit[2.2]{When I cam to the Duke of Brunswicke \dots}
+\dpiece{4}{The Fairie-round}{Holborne}{London 1599; since 1977 also on the Voyager Golden Record}
+\recit[2.3]{From thenc I went \dots\ to Florence}
+\dpiece{5}{Fine Knacks for Ladies}{Dowland}{A pedlar's song; The Second Booke, 1600}
+\recit[3.1]{For I hard that Her Majestie \dots}
+\dpiece{6}{Can She Excuse}{Morley, after Dowland}{Dowland's galliard for the Earl of Essex, in Morley's Consort Lessons, 1599}
+\recit[3.2]{So in farther talke we spake of preists \dots}
+\dpiece{7}{Clear or Cloudy}{Dowland}{The Second Booke, 1600}
+\recit[4]{And on evenynge I was walkinge upon the piazzo \dots}
+\dpiece{8}{Lasso vita mia}{Dowland}{One of his rare Italian songs; A Pilgrimes Solace, 1612}
+\recit[5]{Then in time passing on Mr.\ Johnson died \dots}
+\dpiece{9}{Come Again, Sweet Love Doth Now Invite}{Dowland}{The First Booke of Songes or Ayres, 1597}
+\recit[6.1]{After my departure \dots}
+\dpiece{10}{Semper Dowland, semper dolens}{Dowland}{Always Dowland, always doleful; Lachrimae, 1604}
+\recit[6.2]{God He knoweth \dots}
+\dpiece{11}{In Darkness Let Me Dwell}{Dowland}{His darkest song; A Musicall Banquet, 1610}
+\recit[7]{If it pleasde your honor \dots}
+\dpiece{12}{Weep You No More, Sad Fountains}{Dowland}{The Third and Last Booke, 1603}
+\dpiece{13}{Celeste Giglio}{Fabritio Caroso}{A balletto by the Roman dancing master, printed in Venice}
 
 \vfill
-{\small\color{soft}The readings are passages from Dowland's letter to Sir
-Robert Cecil (see page~\pageref{sec:letter}), spoken in Original Pronunciation
-(page~\pageref{sec:op}).\par\vspace{0.4em}
-The harpsichord is tuned in quarter-comma meantone temperament (see
-page~\pageref{sec:instrument}).\par}
+{\small\color{soft}The recitals are passages from Dowland's letter to Sir
+Robert Cecil (see page~\pageref{sec:letter}). Special thanks to Warren Rusher,
+who helped with the recitals in Original Pronunciation, and to Kaspars
+Putriņš, who built the harpsichord. The harpsichord is tuned in quarter-comma
+meantone temperament (page~\pageref{sec:instrument}).\par}
 \clearpage
 
 % ================================================================ 5  artists
+\global\nofootertrue
+\enlargethispage{9mm}
 \brosection{Voice \textperiodcentered\ violin \textperiodcentered\ harpsichord \textperiodcentered\ word}{About the Artists}{sec:artists}
+\textheavy
 
 \artist{Karolina Parmas}{Soprano}{Lithuania}{%
-Karolina Parmas sings with the Lithuanian Baroque opera ensemble Lieto Fine,
-with whom she appeared at RAA in Philidor's comic opera \work{Blaise le
-savetier} during the RAA Chess Festival. \tbc{further biography}}
+Karolina Parmas is a Lithuanian soprano and Baroque opera singer with a
+passion for the art-song repertoire. She delights in artistic exploration,
+seeking the honesty and emotional depth of early music, where purity -- beyond
+all the fireworks -- is the core and essence of storytelling. She sings with
+the Baroque opera ensemble Lieto Fine, with whom she appeared at RAA in
+Philidor's comic opera \work{Blaise le savetier}.}
 
 \artist{Laura Šarova}{Violin}{Latvia}{%
-Laura Šarova played viola in the same production of \work{Blaise le savetier}
-at RAA. \tbc{further biography}}
+Laura Šarova is a lecturer and head of the Baroque violin class at the
+Jāzeps Vītols Latvian Academy of Music in Riga, and the founder and artistic
+director of the early music ensemble Concerto Riga. She has performed across
+the Baltic States, Scandinavia and Europe, including at the Kölner
+Philharmonie with Ensemble Cordevento, and leads Baroque orchestras such as
+Collegium Musicum Riga as concertmaster. With Concerto Riga she brings Baroque
+music to new audiences, most recently as musical director of the music-theatre
+production \work{God Abandons Johan: Life Goes On}, directed by Helias
+Dzimoulakis.}
 
 \artist{Jana Zariņa}{Harpsichord}{Latvia}{%
 Jana Zariņa is a historical keyboard player and sound artist whose work spans
 early music, contemporary improvisation, electro-acoustic performance and
-interdisciplinary art. She is the artistic director of RAA.
-\tbc{further biography}}
+interdisciplinary art. She studied historical keyboard instruments with Marco
+Mencoboni in Italy. She is the artistic director of RAA.}
 
 \artist{Leonhard Horstmeyer}{Actor}{Germany}{%
-Leonhard Horstmeyer is part of the RAA team and appeared in the theatrical
-opening of RAA in July 2025. Tonight he gives his voice to John Dowland.
-\tbc{further biography}}
+Leonhard Horstmeyer is a theoretical physicist and mathematician. He completed
+his PhD at the Max Planck Institute in Leipzig and has worked in statistical
+network theory and dimensionality reduction. As an artistic researcher at the
+music university in Vienna he investigated movement and choral conducting
+and their notations. He is part of the RAA team. Tonight he gives his voice to John Dowland.}
 \clearpage
+\global\nofooterfalse
 
 % ================================================================ 6  about the programme
+\global\nofootertrue
+\enlargethispage{9mm}
 \brosection{Four hundred years}{About the Programme}{sec:about}
+\textheavy
 
 This year the early music world marks four hundred years since the death of
 John Dowland (c.\,1563--1626), the English lutenist and composer whose songs of
 love, solitude and sorrow have never quite fallen silent.
 
-At the heart of the evening are seven of his songs, in which Renaissance
-poetry meets refined melody and harmony. Around them are instrumental pieces by
-his contemporaries John Johnson, Anthony Holborne and Thomas Morley, and a
-dance by the Italian dancing master Fabritio Caroso: a glimpse of the variety
-of the age, from intimate song to instrumental dialogue and dance. Voice,
-violin and harpsichord share the music between them.
+This evening is arranged around John Dowland's songs. Around them are
+instrumental pieces by his contemporaries John Johnson, Anthony Holborne and
+Thomas Morley, and a dance by the Italian dancing master Fabritio Caroso.
 
 The dramatic thread is a letter. On 10~November 1595, in Nuremberg, after a
 journey that had taken a dangerous turn in Italy, Dowland wrote to Sir Robert
 Cecil, one of the most powerful men in Elizabeth~I's government. Between the
-pieces, seven passages from it are read in Early Modern English, bringing back
-the composer's own voice: his ambition, his disappointment, his loneliness
-and his longing to be accepted. The passages do not follow the order of the
-letter. Each is paired with one of Dowland's songs, so that the spoken and
-the sung comment on one another.
+pieces, seven passages from it are performed in Early Modern English: his
+ambition, his disappointment, his loneliness and his longing to be accepted,
+every line of it also chosen with care to win back Cecil's favour. And beneath
+both runs a third layer: the letter is an intelligence report, naming names
+and passing on what he had heard of plots against the Queen. The passages
+mostly follow the order of the letter, with one exception.
 
-One conceit runs through the evening. Dowland is not addressing a theatre
-audience; he is addressing Cecil. For the length of this concert, Sir Robert
-Cecil is you.
-
-A few connections are worth listening for. The \work{Flat Pavan} is by John
-Johnson, the royal lutenist whose death in 1594 left open the post that
-Dowland wanted so badly and did not get. \work{Can She Excuse} is Dowland's
-own galliard in Morley's arrangement for mixed consort, printed in 1599.
-And \work{Semper Dowland, semper dolens}, `always Dowland, always doleful', is
-the motto he made out of his own name.
+Dowland is addressing a theatre audience; yet really he is addressing Cecil
+in a theatrical manner. A few connections are worth listening for. The
+\work{Flat Pavan} is by John Johnson, the royal lutenist whose death in 1594
+left open the post that Dowland wanted so badly and did not get. \work{Can She
+Excuse} is Dowland's own galliard in Morley's arrangement for mixed consort,
+printed in 1599. And \work{Semper Dowland, semper dolens}, `always Dowland,
+always doleful', is the motto he made out of his own name.
 \clearpage
+\global\nofooterfalse
 
 % ================================================================ 7  Dowland I
 \brosection{c.\,1563--1626}{John Dowland, Lutenist}{sec:dowland}
+\textheavy
 
 John Dowland was born in 1563, probably in London; almost nothing is known of
 his family or his first teachers. In 1580, at about seventeen, he went to Paris
@@ -358,84 +420,11 @@ the letter shows that the sorrow was not only a pose. Here is a man who wept
 `heartily' at his own fortune, who believed himself overlooked, and who could
 be proud, anxious and grateful within a single sentence.
 
-\pull{To see, to hear, to touch, to kiss, to die\\
-With thee again in sweetest sympathy.}{\work{Come Again}, 1597}
-\clearpage
-
-% ================================================================ 9  letter I
-\brosection{Nuremberg, 10 November 1595}{A Letter from Nuremberg}{sec:letter}
-
-In Florence, Dowland fell in with English Catholic exiles. A young priest named
-Skidmore, son of a courtier, told him that nine priests had just come from Rome
-on their way to England. A month later a Yorkshire friar named Baylie came to
-his lodging with a letter and a tempting offer: his discontent was known in
-Rome, the Pope would grant him a generous pension, and His Holiness and the
-cardinals would make much of him. His wife and children could be brought out
-of England, by people who risked their lives doing such things.
-
-He heard worse in the streets of Venice: open wishes for the Queen's death,
-and everywhere talk that the King of Spain was preparing to invade England
-the following summer. Dowland left Italy. From Nuremberg, on 10~November 1595,
-he wrote to Sir Robert Cecil, enclosing the friar's letter.
-
-Cecil (1563--1612), son of the great Lord Burghley, sat on the Queen's Privy
-Council and would become her Secretary of State the following year. He was
-exactly the man Dowland needed to convince.
-
-The letter is at once a confession, a defence, an intelligence report and a
-request for renewed trust. Dowland tells a careful story: youthful persuasion
-led him to Catholicism; his reputation blocked his advancement at home;
-foreign princes valued him; Catholic agents tempted him with money, honour and
-help for his family; and what he learned of their designs against the Queen
-brought him back to open loyalty. His information may well be sincere, but
-its presentation is strategic. It explains his past, distances him from
-treason, and asks Cecil to see him once more as a useful English subject.
-\clearpage
-
-% ================================================================ 10  letter II
-\kicker{In his own words}\par\vspace{0.8em}
-
-After his talk with the friar, Dowland writes:
-
-\vspace{0.6em}
-\noindent
-\begin{minipage}[t]{0.47\linewidth}\raggedright\small
-{\kickerfont\footnotesize\color{soft}1595}\par\vspace{0.3em}
-\itshape After my departure I caled to mynde our conference and got me by my
-self and wept hartely, to se my fortun so harde that I sholde becom sarvant to
-the gretest enemye of my prince, contry, wiff, children, and frends, for
-wante, and to make me like them selves.
-\end{minipage}\hfill
-\begin{minipage}[t]{0.47\linewidth}\raggedright\small
-{\kickerfont\footnotesize\color{soft}Today}\par\vspace{0.3em}
-After I left him, I recalled our conversation, withdrew by myself and wept
-bitterly. I grieved that my fortune should be so hard that poverty might force
-me to become the servant of the greatest enemy of my sovereign, my country, my
-wife, my children and my friends, and that they should try to make me like
-themselves.
-\end{minipage}
-
-\vspace{1.2em}
-The manuscript survives at Hatfield House among the Cecil Papers (volume 172,
-numbers 91--93): three sheets, with Dowland's crossings-out and his own
-spelling. He spells as he speaks, and not always the same way twice; he signs
-himself `John Doulande'. Tonight's readings keep his spelling as a guide to
-his sound (see page~\pageref{sec:op}).
-
-The letter ends as it began, with a bow:
-
-\pull{From Nurnberge, this xth of November 1595.\\
-Your honors most bounden\\
-for ever\\
-John Doulande}{}
-
-\vfill
-{\footnotesize\color{soft}The text follows David Pinto's transcription in the
-critical edition hosted by the University of Birmingham.}
 \clearpage
 
 % ================================================================ 11  instrument
 \brosection{Quarter-comma meantone}{The Instrument and Temperament}{sec:instrument}
+\textheavy
 
 The doves intertwine their white feathers with the deep green of laurel,
 evoking the spirit of 16th-century Venetian instrument-making. Inspired by the
@@ -447,13 +436,25 @@ its structural principles could embody and preserve the delicate balance of
 this tuning system.
 
 \par\vspace{0.6em}\noindent\hfill{\small\color{soft}Kaspars Putriņš}\par
+
+\subhead{The maker}
+Kaspars Putriņš, who built tonight's harpsichord, is a Latvian instrument
+maker who has been researching and building stringed keyboard instruments of different eras since 2008. His
+workshop has reconstructed instruments from their earliest beginnings: a
+medieval clavisimbalum after fifteenth-century sketches, heard on Ilze
+Bertrand's recording of the \work{Codex Faenza}, and a cembalo d'amore after
+drawings by Johann Mattheson, commissioned in Estonia. He also works as a
+sound engineer and producer.
 \clearpage
 
 % ================================================================ 12  OP
-\brosection{How Dowland sounded}{Original Pronunciation: Early Modern English}{sec:op}
+\global\nofootertrue
+\enlargethispage{10mm}
+\brosection{How Dowland sounded}{Early Modern English}{sec:op}
+\textheavy\fontsize{12.3}{15.4}\selectfont
 
 Dowland wrote in Early Modern English, the language of Shakespeare and of the
-King James Bible. Its words are mostly ours; its sound was not. The readings
+King James Bible. Its words are mostly ours; its sound was not. The recitals
 tonight are given in Original Pronunciation, or OP: a reconstruction of how
 English was spoken around 1600.
 
@@ -466,14 +467,19 @@ like Dowland, wrote largely as they spoke. In the letter he spells
 \textit{clerk} and \textit{Derby}.
 
 Some features of OP that you will hear:
-\begin{itemize}\setlength{\itemsep}{0.1em}\setlength{\parskip}{0pt}
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\setlength{\topsep}{0.2em}
 \item the \textit{r} is sounded after vowels, as in much of the West Country,
   Ireland or North America: \textit{lord}, \textit{heart}, \textit{servant};
 \item endings such as \textit{-tion} can take two syllables:
   \textit{religi-on}, \textit{conversati-on};
-\item vowels sit in different places: \textit{die} and \textit{sympathy}, which
-  end the lines of \work{Come Again} quoted on page~\pageref{sec:dowland}, made
-  a true rhyme.
+\item the vowel of \textit{i} and \textit{y} sits lower and earthier, nearer
+  `uh-ee': \textit{my}, \textit{time}, \textit{die};
+\item vowels in general are longer, more stretched;
+\item \textit{wh} in \textit{who}, \textit{what} or \textit{which} is blown out
+  with a breath of air, like an owl's call;
+\item Dowland writes \textit{on} for \textit{one} and \textit{onc} for
+  \textit{once}: both are said without our initial \textit{w}, close to `own'
+  and `ownce'.
 \end{itemize}
 
 OP has returned to the stage over the past two decades, most famously at
@@ -481,9 +487,16 @@ Shakespeare's Globe, and it often sounds less like a museum piece than like a
 family of regional accents: earthier, quicker and closer to the ear than the
 `Shakespearean' voice we are used to.
 
-\vspace{0.6em}
-Our warm thanks go to Warren Rusher \tbc{for his guidance on Original
-Pronunciation; confirm wording}.
+Our warm thanks go to Warren Rusher for his help with the OP.
+\clearpage
+\global\nofooterfalse
+
+% ================================================================ letter, notes
+\input{doulande/brochure-letter}
+\clearpage
+
+% ================================================================ song texts
+\input{doulande/brochure-songs}
 \clearpage
 
 % ================================================================ 13  back cover
@@ -502,9 +515,11 @@ Pronunciation; confirm wording}.
       \draw[copper, line width=0.5pt] (0,\y mm) -- (148mm,\r mm);
     \draw[copper, line width=0.5pt] (88mm,191mm) -- (88mm,196mm);
   \end{tikzpicture}}}
-\newgeometry{top=36mm,bottom=16mm,left=30mm,right=14mm}
+\normalsize
+\newgeometry{top=33mm,bottom=11mm,inner=12mm,outer=30mm}
+\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}
 \noindent\kicker{4 December 2026 \textperiodcentered\ 19.00}\par\vspace{0.3em}
-\noindent{\fontsize{24}{27}\selectfont\bfseries Programme}\label{sec:programme-glance}\par
+\noindent{\fontsize{26}{29}\selectfont\bfseries Programme}\label{sec:programme-glance}\par
 \vspace{0.4em}\noindent{\color{copper}\rule{22mm}{0.7pt}}\par\vspace{1.0em}
 
 \piece{1}{O sweet woods, the delight of solitarinesse}{John Dowland}
@@ -522,12 +537,12 @@ Pronunciation; confirm wording}.
 \piece{13}{Celeste Giglio}{Fabritio Caroso}
 
 \vfill
-{\small Between the pieces, readings from John Dowland's letter to Sir Robert
-Cecil, Nuremberg, 10~November 1595.\par\vspace{0.5em}
+{\footnotesize\setlength{\parskip}{0pt}Between the pieces, recitals from John Dowland's letter to Sir Robert
+Cecil, Nuremberg, 10~November 1595.\par\vspace{0.3em}
 \color{soft}Karolina Parmas, soprano \textperiodcentered\ Laura Šarova, violin
 \textperiodcentered\ Jana Zariņa, harpsichord* \textperiodcentered\ Leonhard
-Horstmeyer, actor\par\vspace{0.5em}
-*\,Tuned in quarter-comma meantone temperament.\par\vspace{0.5em}
+Horstmeyer, actor\par\vspace{0.3em}
+*\,Tuned in quarter-comma meantone temperament.\par\vspace{0.3em}
 RAA Cultural Space \textperiodcentered\ Matīsa iela 8, Riga\par}
 \restoregeometry
 
