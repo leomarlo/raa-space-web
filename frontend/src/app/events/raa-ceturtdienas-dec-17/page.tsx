@@ -11,11 +11,6 @@ import { useState } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
 
 const galleryImages = [
-  { file: '3.jpg', width: 1080, height: 1350 },
-  { file: '4.jpg', width: 1080, height: 1350 },
-  { file: '5.jpg', width: 1080, height: 1350 },
-  { file: '6.jpg', width: 1080, height: 1350 },
-  { file: '7.jpg', width: 1080, height: 1350 },
   { file: 'dramas-damas.jpeg', width: 1600, height: 1200 },
   { file: 'inese-berzina.png', width: 367, height: 267 },
   { file: 'kristiana-suksta.jpeg', width: 1647, height: 2001 },
