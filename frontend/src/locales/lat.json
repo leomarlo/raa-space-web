@@ -178,6 +178,27 @@
   },
   "program": {
     "items": {
+      "dialogoAdTrivialum": {
+        "id": "87",
+        "title": "Dialogo ad Trivialum",
+        "image": "/assets/raa-ceturtdienas-dec-10/poster.jpg",
+        "url": "/events/dialogo-ad-trivialum",
+        "startDate": "2026-12-10T17:45:00Z",
+        "endDate": "2026-12-10T18:30:00Z",
+        "color": "1",
+        "showTextOverThumbnail": 0,
+        "registerPage": "",
+        "shortDescription": "Leonharda Horstmeiera performance no Dialogo sērijas par sarunas trivializēšanu. RAA Ceturtdienās, 10. decembrī plkst. 19:45. Izrāde notiks angļu valodā.",
+        "location": "RAA.SPACE, Matīsa iela 8, Rīga",
+        "when": "10.12.2026, ceturtdiena, plkst. 19:45",
+        "instaLink": "https://www.instagram.com/p/Dgnoof6iBA1",
+        "fbLink": "",
+        "registrationLink": "",
+        "price": "5 EUR no personas",
+        "externalLink": "https://www.bilesuparadize.lv/lv/event/183227",
+        "externalLinkText": "Pirkt biļetes",
+        "description": "Izrāde notiks angļu valodā.\n\nThis performance is part of the “Dialogo series”, which explores the landscape of expectations, morals and habits in conversations. As the name suggests, the dialogo performances always have at least a pair, namely the artist and the visitor, and sometimes there is also an audience. There are always many concurrent conversational interhuman things, for lack of better word, exposed in these performances and often they appear quite spontaneously, nevertheless this rendition “Dialogo ad Trivialum” focusses on the trivialisation of a conversation.\n\nThe artist greets his visitor with a very and excessively loose handshake, guiding them to a seat and confidentially telling them about an important topic that is dear to his heart that he would like to discuss and also hear the visitor’s opinion. The artist opens up with a personal account of some moral dilemma or similarly profound topic. The visitor may accept that invitation and share their thoughts. The artist lets them finish the articulation of their thoughts and then responds with an acknowledgement and maybe even agreement, but in furthering the response it turns out that his reading of the visitors’ thoughts are very superficial and trivial. A sense of frustration and dissatisfaction encroaches.\n\nTopics of conversation will be revolving around human dilemmas, about fear, about missed opportunities, about AI, about jealousy."
+      },
       "zoyaZoyrokoKoncerts": {
         "id": "86",
         "title": "Koncerts: Zoya Zoyroko",
@@ -1896,7 +1917,7 @@
         "price": "5 EUR no personas",
         "externalLink": "https://www.bilesuparadize.lv/lv/event/183227",
         "externalLinkText": "Pirkt biļetes",
-        "description": "**Pl. 19:00**\n**KAZA — Velta Gūtmane**\n\nKazas atbalss pārņem cilvēka ķermeni vienojošā, ritmiskā dejā – rotaļīgā, bet mežonīgā. Lēcieni, stampāšana un badīšanās atklāj pieradināta un vienlaikus savvaļīga gara klātbūtni. Tumsonība nav nejauša – kazas jau izsenis tiek asociētas ar velnišķīgo, tomēr to baltā spalva iemieso šķīstību un gaismu. Nav skaidrs, kurš dominē – dzīvnieks vai cilvēks, kas tajā mīt. Tā ir saspēle starp troksni un klusumu.\n\n**Pl. 19:45**\n**Dialogo ad Trivialum — Leonhard Horstmeyer**\n\nIzrāde notiks angļu valodā. This performance is part of the dialogo series. This work is an instant temporal composition composed of responses, which will be guided into some potentially unsatisfactory direction. Attendants are invited to individually engage in a one on one conversation with the maker of artificial things (often called artist). Each piece lasts 2 minutes.\n\n**Pl. 20:30**\n**Etīde Nr. 1 — Harijs Stūris**\n\nPirmā etīde, kuru esmu radījis, tā ir kvazi-improvizācija, kurā noteiktas ir tikai pāris ritmiskas figurācijas un pamata akordi, kurus pēc brīvas izvēles var variēt. Fiziski prasīga etīde, jo tās pamatā ir cirkulārā elpa un prasme to noturēt vairākas minūtes. Skaņdarba nosaukumu atstāju neprogrammātisku, lai klausītājs var veidot personīgākas asociācijas ar klausīto.\n\nIeeja: 5 €. Biļetes pieejamas Biļešu Paradīzē."
+        "description": "**Pl. 19:00**\n**KAZA — Velta Gūtmane**\n\nKazas atbalss pārņem cilvēka ķermeni vienojošā, ritmiskā dejā – rotaļīgā, bet mežonīgā. Lēcieni, stampāšana un badīšanās atklāj pieradināta un vienlaikus savvaļīga gara klātbūtni. Tumsonība nav nejauša – kazas jau izsenis tiek asociētas ar velnišķīgo, tomēr to baltā spalva iemieso šķīstību un gaismu. Nav skaidrs, kurš dominē – dzīvnieks vai cilvēks, kas tajā mīt. Tā ir saspēle starp troksni un klusumu.\n\n**Pl. 19:45**\n**Dialogo ad Trivialum — Leonhard Horstmeyer**\n\nIzrāde notiks angļu valodā.\n\nThis performance is part of the “Dialogo series”, which explores the landscape of expectations, morals and habits in conversations. As the name suggests, the dialogo performances always have at least a pair, namely the artist and the visitor, and sometimes there is also an audience. There are always many concurrent conversational interhuman things, for lack of better word, exposed in these performances and often they appear quite spontaneously, nevertheless this rendition “Dialogo ad Trivialum” focusses on the trivialisation of a conversation.\n\nThe artist greets his visitor with a very and excessively loose handshake, guiding them to a seat and confidentially telling them about an important topic that is dear to his heart that he would like to discuss and also hear the visitor’s opinion. The artist opens up with a personal account of some moral dilemma or similarly profound topic. The visitor may accept that invitation and share their thoughts. The artist lets them finish the articulation of their thoughts and then responds with an acknowledgement and maybe even agreement, but in furthering the response it turns out that his reading of the visitors’ thoughts are very superficial and trivial. A sense of frustration and dissatisfaction encroaches.\n\nTopics of conversation will be revolving around human dilemmas, about fear, about missed opportunities, about AI, about jealousy.\n\nEach piece lasts 2 minutes.\n\n**Pl. 20:30**\n**Etīde Nr. 1 — Harijs Stūris**\n\nPirmā etīde, kuru esmu radījis, tā ir kvazi-improvizācija, kurā noteiktas ir tikai pāris ritmiskas figurācijas un pamata akordi, kurus pēc brīvas izvēles var variēt. Fiziski prasīga etīde, jo tās pamatā ir cirkulārā elpa un prasme to noturēt vairākas minūtes. Skaņdarba nosaukumu atstāju neprogrammātisku, lai klausītājs var veidot personīgākas asociācijas ar klausīto.\n\nIeeja: 5 €. Biļetes pieejamas Biļešu Paradīzē."
       },
       "raaCeturtdienasDec17": {
         "id": "75",
