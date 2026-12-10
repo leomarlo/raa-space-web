@@ -177,6 +177,27 @@
   },
   "program": {
     "items": {
+      "dialogoAdTrivialum": {
+        "id": "87",
+        "title": "Dialogo ad Trivialum",
+        "image": "/assets/raa-ceturtdienas-dec-10/poster.jpg",
+        "url": "/events/dialogo-ad-trivialum",
+        "startDate": "2026-12-10T17:45:00Z",
+        "endDate": "2026-12-10T18:30:00Z",
+        "color": "1",
+        "showTextOverThumbnail": 0,
+        "registerPage": "",
+        "shortDescription": "A performance by Leonhard Horstmeyer, part of the Dialogo series, on the trivialisation of a conversation. At RAA Ceturtdienas, 10 December, 19:45.",
+        "location": "RAA.SPACE, Matīsa iela 8, Rīga",
+        "when": "10.12.2026, Thursday, 19:45",
+        "instaLink": "https://www.instagram.com/p/Dgnoof6iBA1",
+        "fbLink": "",
+        "registrationLink": "",
+        "price": "5 EUR per person",
+        "externalLink": "https://www.bilesuparadize.lv/lv/event/183227",
+        "externalLinkText": "Buy tickets",
+        "description": "This performance is part of the “Dialogo series”, which explores the landscape of expectations, morals and habits in conversations. As the name suggests, the dialogo performances always have at least a pair, namely the artist and the visitor, and sometimes there is also an audience. There are always many concurrent conversational interhuman things, for lack of better word, exposed in these performances and often they appear quite spontaneously, nevertheless this rendition “Dialogo ad Trivialum” focusses on the trivialisation of a conversation.\n\nThe artist greets his visitor with a very and excessively loose handshake, guiding them to a seat and confidentially telling them about an important topic that is dear to his heart that he would like to discuss and also hear the visitor’s opinion. The artist opens up with a personal account of some moral dilemma or similarly profound topic. The visitor may accept that invitation and share their thoughts. The artist lets them finish the articulation of their thoughts and then responds with an acknowledgement and maybe even agreement, but in furthering the response it turns out that his reading of the visitors’ thoughts are very superficial and trivial. A sense of frustration and dissatisfaction encroaches.\n\nTopics of conversation will be revolving around human dilemmas, about fear, about missed opportunities, about AI, about jealousy."
+      },
       "zoyaZoyrokoKoncerts": {
         "id": "86",
         "title": "Concert: Zoya Zoyroko",
@@ -1893,7 +1914,7 @@
         "price": "5 EUR per person",
         "externalLink": "https://www.bilesuparadize.lv/lv/event/183227",
         "externalLinkText": "Buy tickets",
-        "description": "**19:00**\n**GOAT — Velta Gūtmane**\n\nThe goat’s echo takes over the human body in a unified, rhythmic dance – playful yet wild. Leaping, stomping, and butting reveal the presence of a spirit that is both domesticated and untamed. The darkness is no coincidence – goats have long been associated with the demonic, yet their white coats embody purity and light. It remains unclear who is in control – the animal or the human inhabiting it. It is an interplay between noise and silence.\n\n**19:45**\n**Dialogo ad Trivialum — Leonhard Horstmeyer**\n\nThis performance is part of the dialogo series. This work is an instant temporal composition composed of responses, which will be guided into some potentially unsatisfactory direction. Attendants are invited to individually engage in a one on one conversation with the maker of artificial things (often called artist). Each piece lasts 2 minutes.\n\n**20:30**\n**Etude No. 1 — Harijs Stūris**\n\nThe first etude that I have created, It is semi improvised, only a few rhythmic figures and chords are fixed, these rythmic figures and chords can be freely varied.\nA physically demanding etude, as it is based on circular breathing and the ability to hold it for several minutes. I've left the title of the piece non-programmatic so that the listener can make more personal associations with what they hear.\n\nAdmission: €5. Tickets available via Biļešu Paradīze."
+        "description": "**19:00**\n**GOAT — Velta Gūtmane**\n\nThe goat’s echo takes over the human body in a unified, rhythmic dance – playful yet wild. Leaping, stomping, and butting reveal the presence of a spirit that is both domesticated and untamed. The darkness is no coincidence – goats have long been associated with the demonic, yet their white coats embody purity and light. It remains unclear who is in control – the animal or the human inhabiting it. It is an interplay between noise and silence.\n\n**19:45**\n**Dialogo ad Trivialum — Leonhard Horstmeyer**\n\nThis performance is part of the “Dialogo series”, which explores the landscape of expectations, morals and habits in conversations. As the name suggests, the dialogo performances always have at least a pair, namely the artist and the visitor, and sometimes there is also an audience. There are always many concurrent conversational interhuman things, for lack of better word, exposed in these performances and often they appear quite spontaneously, nevertheless this rendition “Dialogo ad Trivialum” focusses on the trivialisation of a conversation.\n\nThe artist greets his visitor with a very and excessively loose handshake, guiding them to a seat and confidentially telling them about an important topic that is dear to his heart that he would like to discuss and also hear the visitor’s opinion. The artist opens up with a personal account of some moral dilemma or similarly profound topic. The visitor may accept that invitation and share their thoughts. The artist lets them finish the articulation of their thoughts and then responds with an acknowledgement and maybe even agreement, but in furthering the response it turns out that his reading of the visitors’ thoughts are very superficial and trivial. A sense of frustration and dissatisfaction encroaches.\n\nTopics of conversation will be revolving around human dilemmas, about fear, about missed opportunities, about AI, about jealousy.\n\nEach piece lasts 2 minutes.\n\n**20:30**\n**Etude No. 1 — Harijs Stūris**\n\nThe first etude that I have created, It is semi improvised, only a few rhythmic figures and chords are fixed, these rythmic figures and chords can be freely varied.\nA physically demanding etude, as it is based on circular breathing and the ability to hold it for several minutes. I've left the title of the piece non-programmatic so that the listener can make more personal associations with what they hear.\n\nAdmission: €5. Tickets available via Biļešu Paradīze."
       },
       "raaCeturtdienasDec17": {
         "id": "75",
