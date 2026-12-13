@@ -17,7 +17,6 @@ export default function DialogoAdAbsurdumPage() {
     t.program.items.raaOpening,
     t.program.items.theatreOpening,
     t.program.items.kabiirijasSalons1,
-    t.program.items.dialogoAdTrivialum,
   ];
 
   return (

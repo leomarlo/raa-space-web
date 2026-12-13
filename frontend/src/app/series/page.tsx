@@ -13,6 +13,7 @@ export default function SeriesPage() {
   const seriesItems = [
     t.series.items.raaCeturtdienas,
     t.series.items.raaMuseum,
+    t.series.items.dialogo,
     t.series.items.dialogoAdAbsurdum,
     t.series.items.kabiirijasSalons,
     t.series.items.citizenResearch,
