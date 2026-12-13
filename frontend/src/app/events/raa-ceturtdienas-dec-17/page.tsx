@@ -25,6 +25,25 @@ export default function Page() {
   const { t } = useLanguage();
   const event = t.program.items.raaCeturtdienasDec17;
 
+  // Two ticket types: the Siltuma arhīvs 1:1 slot (externalLink, also used by
+  // the program list and calendar) and the regular ticket (secondaryLink).
+  const regularTicketButton = event.secondaryLink && (
+    <a
+      href={event.secondaryLink}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-block px-6 py-2 border-[3px] border-[#8B0000] text-[#f5f5dc] text-lg font-bold tracking-wider rounded-full hover:bg-[#8B0000] transition"
+    >
+      {event.secondaryLinkText}
+    </a>
+  );
+  const ticketButtons = (
+    <div className="flex flex-wrap gap-3 justify-center">
+      <TicketButton event={event} />
+      {regularTicketButton}
+    </div>
+  );
+
   return (
     <div className="relative w-full min-h-screen text-[#f5f5dc]">
       <div className="fixed inset-0 -z-10">
@@ -43,11 +62,14 @@ export default function Page() {
       />
 
       <div className="relative z-10 py-20 px-4 sm:px-8 pointer-events-auto flex justify-center">
-        <EventPageContent event={event} titleAction={<TicketButton event={event} />}>
+        <EventPageContent event={event} titleAction={ticketButtons}>
           <p className="mt-6 text-sm opacity-80">
             {event.when} · {event.location} · {event.price}
           </p>
           <EventLinks event={event} externalIsTicket />
+          {regularTicketButton && (
+            <div className="flex justify-center mt-4">{regularTicketButton}</div>
+          )}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
             {galleryImages.map((img) => (
               <Image
