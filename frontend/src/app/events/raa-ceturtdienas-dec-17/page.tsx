@@ -6,7 +6,7 @@ import RaaHieroglyphMatrix from '@/components/RaaHieroglyphMatrix';
 import Entrance from '@/components/Entrance';
 import EventLinks from '@/components/EventLinks';
 import EventPageContent from '@/components/EventPageContent';
-import TicketButton from '@/components/TicketButton';
+import TicketButton, { ticketPillClass } from '@/components/TicketButton';
 import { useState } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
 
@@ -32,7 +32,7 @@ export default function Page() {
       href={event.secondaryLink}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-block px-6 py-2 border-[3px] border-[#8B0000] text-[#f5f5dc] text-lg font-bold tracking-wider rounded-full hover:bg-[#8B0000] transition"
+      className={ticketPillClass}
     >
       {event.secondaryLinkText}
     </a>

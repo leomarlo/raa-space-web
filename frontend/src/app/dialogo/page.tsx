@@ -5,14 +5,16 @@ import Entrance from '@/components/Entrance';
 import { useState } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
 import Image from 'next/image';
+import { ProgramItem } from '@/types/program';
 
-interface DialogoEntry {
-  key: string;
-  title: string;
-  image: string;
-  url: string;
-  description: string;
-}
+// Every event at which a dialogo was performed, with the rendition it hosted.
+const DIALOGO_EVENTS = [
+  { key: 'raaOpening', performance: 'Dialogo ad Absurdum' },
+  { key: 'theatreOpening', performance: 'Dialogo ad Absurdum' },
+  { key: 'kabiirijasSalons1', performance: 'Dialogo ad Absurdum' },
+  { key: 'dialogoAdInfinitum', performance: 'Dialogo ad Infinitum' },
+  { key: 'dialogoAdTrivialum', performance: 'Dialogo ad Trivialum' },
+] as const;
 
 /** The Dialogo series: every dialogo performance, each linking to its own page. */
 export default function DialogoPage() {
@@ -20,15 +22,13 @@ export default function DialogoPage() {
   const { t } = useLanguage();
 
   const series = t.series.items.dialogo;
-  const absurdum = t.series.items.dialogoAdAbsurdum;
-  const infinitum = t.program.items.dialogoAdInfinitum;
-  const trivialum = t.program.items.dialogoAdTrivialum;
-
-  const entries: DialogoEntry[] = [
-    { key: 'absurdum', ...absurdum },
-    { key: 'infinitum', ...infinitum },
-    { key: 'trivialum', ...trivialum },
-  ];
+  const items = t.program.items as Record<string, ProgramItem>;
+  const entries = DIALOGO_EVENTS.map(({ key, performance }) => ({
+    performance,
+    event: items[key],
+  }))
+    .filter((e) => e.event)
+    .sort((a, b) => a.event.startDate.localeCompare(b.event.startDate));
 
   return (
     <div className="relative w-full min-h-screen">
@@ -58,8 +58,8 @@ export default function DialogoPage() {
             <br />
             <h2 className="text-2xl font-bold mb-4 text-center">{series.events}</h2>
             <div className="flex flex-col gap-6">
-              {entries.map((entry) => (
-                <div key={entry.key} className="flex flex-row gap-4 items-start">
+              {entries.map(({ performance, event: entry }) => (
+                <div key={entry.id} className="flex flex-row gap-4 items-start">
                   <div className="w-1/4 shrink-0">
                     <a href={entry.url}>
                       <div className="relative w-full aspect-square">
@@ -73,9 +73,11 @@ export default function DialogoPage() {
                     </a>
                   </div>
                   <div className="w-3/4 flex flex-col gap-2">
+                    <p className="text-xs uppercase tracking-widest opacity-60">{performance}</p>
                     <a href={entry.url} className="text-lg font-bold underline decoration-transparent hover:decoration-current">
                       {entry.title}
                     </a>
+                    <p className="text-sm opacity-70">{entry.when}</p>
                     <p className="text-sm whitespace-pre-line">{entry.description}</p>
                   </div>
                 </div>
