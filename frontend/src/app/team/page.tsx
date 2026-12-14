@@ -3,15 +3,10 @@
 import RaaHieroglyphMatrix from '@/components/RaaHieroglyphMatrix';
 import Entrance from '@/components/Entrance';
 import { useState } from 'react';
-import { useLanguage } from '@/context/LanguageContext';
-import PersonCard from '@/components/PersonCard';
-import Person from '@/types/person';
+import TeamSections from '@/components/TeamSections';
 
 export default function TeamPage() {
   const [navOpen, setNavOpen] = useState(false);
-  const { t } = useLanguage();
-
-  const teamItems = Object.values(t.team);
 
   return (
     <div className="relative w-full h-screen overflow-hidden">
@@ -27,9 +22,7 @@ export default function TeamPage() {
       />
       <div className="absolute inset-0 z-10 overflow-auto py-20 px-4 sm:px-8 pointer-events-auto flex justify-center">
         <div className="max-w-4xl w-full">
-          {teamItems.map((person: Person) => (
-            <PersonCard key={person.id} person={person} />
-          ))}
+          <TeamSections />
         </div>
       </div>
     </div>

@@ -38,6 +38,12 @@ export default function ComingSoon() {
 
   const boxes = [
     {
+      // RAA Ceturtdienas — 17 December: from the day after 10 December through the event.
+      event: programItems['raaCeturtdienasDec17'] ?? null,
+      start: new Date(2026, 11, 11),
+      end: new Date(2026, 11, 17, 23, 59, 59),
+    },
+    {
       // Dowland: A Letter From Nuremberg (4 December): ticket sales through the concert.
       event: programItems['dowlandLetterFromNuremberg'] ?? null,
       start: new Date(2026, 10, 15),
@@ -115,11 +121,15 @@ export default function ComingSoon() {
         {/* Main Content */}
         <div className="border-white border-[3pt] p-8 rounded-lg bg-black w-full max-w-3xl">
           <h1 className="text-4xl font-bold mb-6 text-center">{t.title}</h1>
-          <p className="text-center mb-6">
-            {t.description}
-            <br /><br /><br /><br />
-            {t.openingNote}
-          </p>
+          <p className="text-center mb-6">{t.description}</p>
+          {t.openingNote && (
+            <div className="mb-6 border-l-4 border-[#8B0000] bg-[#8B0000]/20 px-4 py-3 rounded-r">
+              <p className="text-xs font-bold uppercase tracking-widest text-[#e06666] mb-1">
+                {locale === 'lat' ? 'Svarīgi' : 'Important'}
+              </p>
+              <p className="text-sm leading-relaxed">{t.openingNote}</p>
+            </div>
+          )}
           <div className="flex justify-center">
             <button
               onClick={handleEnter}
@@ -161,7 +171,8 @@ export default function ComingSoon() {
                     href={event.url}
                     className="px-6 py-3 border border-[#f5f5dc] bg-transparent text-[#f5f5dc] font-semibold rounded-full hover:bg-[#f5f5dc] hover:text-black transition"
                   >
-                    {event.title}
+                    {/* Short label: the title up to its colon, e.g. "RAA Ceturtdienas — Dec 17" */}
+                    {event.title.split(':')[0]}
                   </Link>
                   {secondaryLink && (
                     <Link

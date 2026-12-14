@@ -17,7 +17,7 @@ const ACCENT = '#bc6f20';
 
 export default function RaaCeturtdienasPage() {
   const [navOpen, setNavOpen] = useState(false);
-  const [openMonths, setOpenMonths] = useState<string[]>(['oktobris']);
+  const [openMonths, setOpenMonths] = useState<string[]>(() => CETURTDIENAS_MONTHS.map((m) => m.slug));
   const { t } = useLanguage();
   const c = t.raaCeturtdienas;
 

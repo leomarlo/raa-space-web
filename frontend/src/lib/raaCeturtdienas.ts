@@ -53,7 +53,7 @@ export const CETURTDIENAS_MONTHS: CeturtdienasMonth[] = [
     thursdays: [
       planned('2026-11-05', 'raa-ceturtdienas-nov-05'),
       planned('2026-11-12', 'raa-ceturtdienas-nov-12'),
-      planned('2026-11-19', 'raa-ceturtdienas-nov-19'),
+      empty('2026-11-19'),
       empty('2026-11-26'),
     ],
   },

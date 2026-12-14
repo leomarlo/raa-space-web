@@ -19,9 +19,15 @@ interface ProgramItem {
   registerPage: string;
   externalLink: string;
   externalLinkText: string;
+  // Optional second ticket link, shown only on pages that render it.
+  secondaryLink?: string;
+  secondaryLinkText?: string;
   // ISO start times of individual performances; the calendar shows one entry
   // per performance instead of spanning startDate..endDate.
   performances?: string[];
+  // Part of another program entry (e.g. a piece inside an evening): keeps its
+  // own page but is left out of the program list and calendar.
+  hideFromProgram?: boolean;
 }
 
 interface ProgramListViewProps {

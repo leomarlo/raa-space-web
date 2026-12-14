@@ -1,7 +1,7 @@
 {
   "title": "ENTER RAA SPACE",
   "description": "RAA is a cultural space that hosts regular theatrical and contemporary performances, exhibitions and workshops. At RAA you don’t have to be loud to be heard. A little herbal shop offers the possibility to take in some Latvian forest in the centre of Riga.",
-  "openingNote": "",
+  "openingNote": "RAA is closing its location at Matīsa iela 8, as the building will be demolished in early 2027. RAA might find a new home, but most likely not any time soon.",
   "enterButton": "ENTER",
   "more": "More",
   "less": "Less",
@@ -141,6 +141,14 @@
         "listings": "Museums",
         "description": "RAA Museum is a series of monthly thematic exhibitions, in which mundane objects, and non-objects are presented."
       },
+      "dialogo": {
+        "id": "6",
+        "title": "Dialogo",
+        "image": "/assets/dialogo-ad-absurdum/logo.png",
+        "url": "/dialogo",
+        "events": "Performances",
+        "description": "The Dialogo series explores the landscape of expectations, morals and habits in conversations. As the name suggests, the dialogo performances always have at least a pair, namely the artist and the visitor, and sometimes there is also an audience."
+      },
       "dialogoAdAbsurdum": {
         "id": "2",
         "title": "Dialogo Ad Absurdum",
@@ -178,6 +186,7 @@
   "program": {
     "items": {
       "dialogoAdTrivialum": {
+        "hideFromProgram": true,
         "id": "87",
         "title": "Dialogo ad Trivialum",
         "image": "/assets/raa-ceturtdienas-dec-10/poster.jpg",
@@ -1750,7 +1759,7 @@
       },
       "raaCeturtdienasOkt01": {
         "id": "64",
-        "title": "RAA Ceturtdienas — Oct 1",
+        "title": "RAA Ceturtdienas — Oct 1: Embarrassing, But Let's Do It Once · Small Pleasures",
         "image": "/assets/raa-ceturtdienas-okt-01/main.jpg",
         "url": "/events/raa-ceturtdienas-okt-01",
         "startDate": "2026-10-01T16:00:00Z",
@@ -1771,7 +1780,7 @@
       },
       "raaCeturtdienasOkt08": {
         "id": "65",
-        "title": "RAA Ceturtdienas — Oct 8",
+        "title": "RAA Ceturtdienas — Oct 8: cardigan performance · Bēdiņš un Sauliņš",
         "image": "/assets/raa-ceturtdienas-okt-08/poster.jpg",
         "url": "/events/raa-ceturtdienas-okt-08",
         "startDate": "2026-10-08T16:00:00Z",
@@ -1792,7 +1801,7 @@
       },
       "raaCeturtdienasOkt22": {
         "id": "67",
-        "title": "RAA Ceturtdienas — Oct 22",
+        "title": "RAA Ceturtdienas — Oct 22: Pick Up The Pieces · Nr. 5",
         "image": "/assets/raa-ceturtdienas-okt-22/poster.jpg",
         "url": "/events/raa-ceturtdienas-okt-22",
         "startDate": "2026-10-22T17:00:00Z",
@@ -1813,7 +1822,7 @@
       },
       "raaCeturtdienasNov05": {
         "id": "69",
-        "title": "RAA Ceturtdienas — Nov 5",
+        "title": "RAA Ceturtdienas — Nov 5: A Letter to a Friend",
         "image": "/assets/raa-ceturtdienas-nov-05/poster.jpg",
         "url": "/events/raa-ceturtdienas-nov-05",
         "startDate": "2026-11-05T16:00:00Z",
@@ -1834,7 +1843,7 @@
       },
       "raaCeturtdienasNov12": {
         "id": "70",
-        "title": "RAA Ceturtdienas — Nov 12",
+        "title": "RAA Ceturtdienas — Nov 12: [mõ:tus] Sound in Motion · THE NIGHTMARE HAS OPENING HOURS",
         "image": "/assets/raa-ceturtdienas-nov-12/poster.jpg",
         "url": "/events/raa-ceturtdienas-nov-12",
         "startDate": "2026-11-12T17:00:00Z",
@@ -1852,27 +1861,6 @@
         "externalLink": "https://www.bilesuparadize.lv/lv/event/181416",
         "externalLinkText": "Buy Tickets",
         "description": "**November 12 Programme**\n\n**19:00 | at Katlu māja**\n\n**[mõ:tus] Sound in Motion**\nDave Ladders ([@davis_mazurenko](https://www.instagram.com/davis_mazurenko/)) and St.EllÆ ([@stella.lazda](https://www.instagram.com/stella.lazda/))\n\nA wordless conversation between a musician and a dancer. The performance is an experimental, live dialogue between sound and movement. Sound gives the impulse, and the body becomes its continuation and its answer.\n\nNoise, low frequencies and layers of bass merge into meditative electronic music. Out of what first seems like chaos, rhythm and melody gradually crystallise, creating a trance-like atmosphere.\n\nThe body does not translate the sound literally – movement becomes a visual experience of sound, turning what is heard into dance.\n\nMusic: Dave Ladders\nDance: St.EllÆ\n\n**THE NIGHTMARE HAS OPENING HOURS**\nAleksis Ramanis ([@aleksisramanis](https://www.instagram.com/aleksisramanis/)), Kristians Kevrelis ([@a_log.mamiya](https://www.instagram.com/a_log.mamiya/)) and Darja Malahova ([@atmosphere_](https://www.instagram.com/atmosphere_/))\n\nA darkly satirical performance exploring the entrapment, disorientation and absurdity that come from searching for freedom inside a system there is no way out of.\n\nThe intense, bodily expression of butoh dance collides with distorted electric guitar textures, amplified breathing and the impersonal rhythm of public announcements.\n\nThrough repetition, physical tension and sound-induced disorientation, the performance reveals a world where every direction promises a way out, yet freedom always stays out of reach.\n\n**20:00 | in the RAA space**\n\n**Live music**\n– MEETRA ([@meetra](https://www.instagram.com/meetra/))\n– JĀTNIEKS BEZ RUMPJA\n– DAFELZ ([@dafel.z](https://www.instagram.com/dafel.z/))\n\nThe evening continues in the RAA space with several live music sets until late at night. The music will accompany an exhibition of works by DAFELZ ([@dafel.z](https://www.instagram.com/dafel.z/)) and other artists.\n\nTickets: 5 € — [Get tickets on Biļešu Paradīze](https://www.bilesuparadize.lv/lv/event/181416)"
-      },
-      "raaCeturtdienasNov19": {
-        "id": "71",
-        "title": "RAA Ceturtdienas — Nov 19",
-        "image": "/assets/raa-ceturtdienas-nov-19/poster-en.jpg",
-        "url": "/events/raa-ceturtdienas-nov-19",
-        "startDate": "2026-11-19T17:00:00Z",
-        "endDate": "2026-11-19T20:00:00Z",
-        "color": "1",
-        "showTextOverThumbnail": 0,
-        "registerPage": "",
-        "shortDescription": "Program coming soon.",
-        "location": "RAA.SPACE, Matīsa iela 8, Rīga",
-        "when": "19.11.2026, Thursday",
-        "instaLink": "",
-        "fbLink": "",
-        "registrationLink": "",
-        "price": "5 EUR per person",
-        "externalLink": "",
-        "externalLinkText": "",
-        "description": "Program coming soon."
       },
       "raaCeturtdienasDec03": {
         "id": "73",
@@ -1914,7 +1902,7 @@
         "price": "5 EUR per person",
         "externalLink": "https://www.bilesuparadize.lv/lv/event/183227",
         "externalLinkText": "Buy tickets",
-        "description": "**19:00**\n**GOAT — Velta Gūtmane**\n\nThe goat’s echo takes over the human body in a unified, rhythmic dance – playful yet wild. Leaping, stomping, and butting reveal the presence of a spirit that is both domesticated and untamed. The darkness is no coincidence – goats have long been associated with the demonic, yet their white coats embody purity and light. It remains unclear who is in control – the animal or the human inhabiting it. It is an interplay between noise and silence.\n\n**19:45**\n**Dialogo ad Trivialum — Leonhard Horstmeyer**\n\nThis performance is part of the “Dialogo series”, which explores the landscape of expectations, morals and habits in conversations. As the name suggests, the dialogo performances always have at least a pair, namely the artist and the visitor, and sometimes there is also an audience. There are always many concurrent conversational interhuman things, for lack of better word, exposed in these performances and often they appear quite spontaneously, nevertheless this rendition “Dialogo ad Trivialum” focusses on the trivialisation of a conversation.\n\nThe artist greets his visitor with a very and excessively loose handshake, guiding them to a seat and confidentially telling them about an important topic that is dear to his heart that he would like to discuss and also hear the visitor’s opinion. The artist opens up with a personal account of some moral dilemma or similarly profound topic. The visitor may accept that invitation and share their thoughts. The artist lets them finish the articulation of their thoughts and then responds with an acknowledgement and maybe even agreement, but in furthering the response it turns out that his reading of the visitors’ thoughts are very superficial and trivial. A sense of frustration and dissatisfaction encroaches.\n\nTopics of conversation will be revolving around human dilemmas, about fear, about missed opportunities, about AI, about jealousy.\n\nEach piece lasts 2 minutes.\n\n**20:30**\n**Etude No. 1 — Harijs Stūris**\n\nThe first etude that I have created, It is semi improvised, only a few rhythmic figures and chords are fixed, these rythmic figures and chords can be freely varied.\nA physically demanding etude, as it is based on circular breathing and the ability to hold it for several minutes. I've left the title of the piece non-programmatic so that the listener can make more personal associations with what they hear.\n\nAdmission: €5. Tickets available via Biļešu Paradīze."
+        "description": "**19:00**\n**GOAT — Velta Gūtmane**\n\nThe goat’s echo takes over the human body in a unified, rhythmic dance – playful yet wild. Leaping, stomping, and butting reveal the presence of a spirit that is both domesticated and untamed. The darkness is no coincidence – goats have long been associated with the demonic, yet their white coats embody purity and light. It remains unclear who is in control – the animal or the human inhabiting it. It is an interplay between noise and silence.\n\n**19:45**\n**Dialogo ad Trivialum — Leonhard Horstmeyer**\n\nThis performance is part of the dialogo series. This work is an instant temporal composition composed of responses, which will be guided into some potentially unsatisfactory direction. Attendants are invited to individually engage in a one on one conversation with the maker of artificial things (often called artist). Each piece lasts 2 minutes.\n\nThis performance is part of the “Dialogo series”, which explores the landscape of expectations, morals and habits in conversations. As the name suggests, the dialogo performances always have at least a pair, namely the artist and the visitor, and sometimes there is also an audience. There are always many concurrent conversational interhuman things, for lack of better word, exposed in these performances and often they appear quite spontaneously, nevertheless this rendition “Dialogo ad Trivialum” focusses on the trivialisation of a conversation.\n\nThe artist greets his visitor with a very and excessively loose handshake, guiding them to a seat and confidentially telling them about an important topic that is dear to his heart that he would like to discuss and also hear the visitor’s opinion. The artist opens up with a personal account of some moral dilemma or similarly profound topic. The visitor may accept that invitation and share their thoughts. The artist lets them finish the articulation of their thoughts and then responds with an acknowledgement and maybe even agreement, but in furthering the response it turns out that his reading of the visitors’ thoughts are very superficial and trivial. A sense of frustration and dissatisfaction encroaches.\n\nTopics of conversation will be revolving around human dilemmas, about fear, about missed opportunities, about AI, about jealousy.\n\n**20:30**\n**Etude No. 1 — Harijs Stūris**\n\nThe first etude that I have created, It is semi improvised, only a few rhythmic figures and chords are fixed, these rythmic figures and chords can be freely varied.\nA physically demanding etude, as it is based on circular breathing and the ability to hold it for several minutes. I've left the title of the piece non-programmatic so that the listener can make more personal associations with what they hear.\n\nAdmission: €5. Tickets available via Biļešu Paradīze."
       },
       "raaCeturtdienasDec17": {
         "id": "75",
@@ -1932,10 +1920,12 @@
         "instaLink": "https://www.instagram.com/p/DgvFBHPCC0D",
         "fbLink": "",
         "registrationLink": "",
-        "price": "5 EUR per person",
-        "externalLink": "https://www.bilesuparadize.lv/",
-        "externalLinkText": "Buy tickets",
-        "description": "**18:00–21:00**\n**Warmth Archive — Drāmas dāmas**\n\n“Warmth Archive” is a performance by Drāmas dāmas, currently in development. At its centre is the question of how to reconstruct memories and sensations connected with warmth – of the heart and of the body. How does warmth come about? Where do we take it from, and to whom do we give it? Where does it go once the warm moment has faded, as moments do? Warmth is energy, after all, and therefore never disappears. Where does it hide? Do we hide it ourselves? Can we store it in an archive and request it when we need it?\nThe performance turns to slowing down the rhythm of everyday life and drawing attention to sensations and memories that often hide in the dusty corners of the (sub)conscious.\nThe audience will be invited to enter the warmth archive and become part of it.\n\nThe performance “Warmth Archive” is a 15-minute individual experience for one person at a time.\n\n**19:00**\n**Sound art performance — Inese Bērziņa**\n\nPhoto of Inese Bērziņa: Kristpas Dubļāns\n\n**20:00**\n**See me... now see me — Kristiāna Šuksta**\n\nArtist Kristiāna Šuksta, who holds a background in music and audiovisual art but has thus far been better known as a poet, has turned to performance art in search of combinations of expressive means that suit her diverse interests and fleeting attention span. In this allegory about spiderwebs the artist explores how innocent actions can turn us into puppets in the hands of capitalism.\n\nAdmission: €5. Tickets available via Biļešu Paradīze."
+        "price": "5 EUR per ticket",
+        "externalLink": "https://www.bilesuparadize.lv/lv/performance/41576",
+        "externalLinkText": "Siltuma arhīvs: 15-min 1:1 slot (incl. all performances) – 5 €",
+        "secondaryLink": "https://www.bilesuparadize.lv/lv/event/183497",
+        "secondaryLinkText": "Regular ticket: Inese Bērziņa & Kristiāna Šuksta – 5 €",
+        "description": "**18:00–21:00**\n**Warmth Archive — Drāmas dāmas**\n\n“Warmth Archive” is a performance by Drāmas dāmas, currently in development. At its centre is the question of how to reconstruct memories and sensations connected with warmth – of the heart and of the body. How does warmth come about? Where do we take it from, and to whom do we give it? Where does it go once the warm moment has faded, as moments do? Warmth is energy, after all, and therefore never disappears. Where does it hide? Do we hide it ourselves? Can we store it in an archive and request it when we need it?\nThe performance turns to slowing down the rhythm of everyday life and drawing attention to sensations and memories that often hide in the dusty corners of the (sub)conscious.\nThe audience will be invited to enter the warmth archive and become part of it.\n\nThe performance “Warmth Archive” is a 15-minute individual experience for one person at a time.\n\n**19:00**\n**Sound art performance — Inese Bērziņa**\n\nPhoto of Inese Bērziņa: Kristpas Dubļāns\n\n**20:00**\n**See me... now see me — Kristiāna Šuksta**\n\nArtist Kristiāna Šuksta, who holds a background in music and audiovisual art but has thus far been better known as a poet, has turned to performance art in search of combinations of expressive means that suit her diverse interests and fleeting attention span. In this allegory about spiderwebs the artist explores how innocent actions can turn us into puppets in the hands of capitalism.\n\n**Tickets** (5 € each, via Biļešu Paradīze)\n• Siltuma arhīvs – a 15-minute individual slot between 18:00 and 21:00, which also gives access to the other performances: [book a slot](https://www.bilesuparadize.lv/lv/performance/41576)\n• Regular ticket – sound art performance (19:00) and See me... now see me (20:00), without Siltuma arhīvs: [buy a ticket](https://www.bilesuparadize.lv/lv/event/183497)"
       }
     },
     "features": {
@@ -2257,9 +2247,11 @@
       }
     }
   },
+  "teamGroups": {"core": "Core", "affiliated": "Affiliated"},
   "team": {
     "Leonhard": {
       "id": "team-id-2",
+      "group": "core",
       "image": "/assets/team/Leo.jpeg",
       "name": "Leonhard Horstmeyer",
       "role": "master of disaster",
@@ -2267,6 +2259,7 @@
     },
     "Jana": {
       "id": "team-id-1",
+      "group": "core",
       "image": "/assets/team/JanaZarina.JPG",
       "name": "Jana Zariņa",
       "role": "artistic director",
@@ -2274,16 +2267,26 @@
     },
     "Helias": {
       "id": "team-id-4",
+      "group": "affiliated",
       "image": "/assets/team/HeliasD.jpg",
       "name": "Helias Dzimoulakis",
-      "role": "theatre director",
+      "role": "occasional theatrical events",
+      "description": ""
+    },
+    "Paula": {
+      "id": "team-id-5",
+      "group": "affiliated",
+      "image": "/assets/team/Paula.jpeg",
+      "name": "Paula Betija Antenišķe",
+      "role": "co-artistic curator (2025)",
       "description": ""
     },
     "Elvita": {
       "id": "team-id-3",
-      "image": "/assets/team/placeholder-raa.png",
+      "group": "affiliated",
+      "image": "/assets/team/Elvita.jpg",
       "name": "Elvita Rakštīte",
-      "role": "curator of the RAA Ceturtdienas",
+      "role": "co-curator of the theatre series RAA Ceturtdienas (autumn 2026)",
       "description": ""
     }
   },

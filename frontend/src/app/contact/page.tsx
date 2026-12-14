@@ -3,15 +3,12 @@
 import { useState } from 'react';
 import RaaHieroglyphMatrix from '@/components/RaaHieroglyphMatrix';
 import Entrance from '@/components/Entrance';
-import PersonCard from '@/components/PersonCard';
+import TeamSections from '@/components/TeamSections';
 import { useLanguage } from '@/context/LanguageContext';
-import Person from '@/types/person';
 
 export default function ContactPage() {
   const [navOpen, setNavOpen] = useState(false);
   const { t } = useLanguage();
-
-  const teamItems = Object.values(t.team);
 
   return (
     <div className="relative w-full h-screen overflow-hidden">
@@ -53,9 +50,7 @@ export default function ContactPage() {
 
           {/* then the whole team; /team keeps showing the same cards on its own */}
           <h2 className="text-3xl font-bold text-[#f5f5dc] mb-6">{t.menu.team}</h2>
-          {teamItems.map((person: Person) => (
-            <PersonCard key={person.id} person={person} />
-          ))}
+          <TeamSections />
         </div>
       </div>
     </div>

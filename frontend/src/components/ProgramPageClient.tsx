@@ -21,7 +21,9 @@ export default function ProgramPageClient() {
   // scroll-to-today effect and yank the view back while someone is browsing.
   const programItems: ProgramItem[] = useMemo(
     () =>
-      Object.values(t.program.items).sort(
+      (Object.values(t.program.items) as ProgramItem[])
+        .filter((p) => !p.hideFromProgram)
+        .sort(
         (a, b) => new Date(b.startDate).getTime() - new Date(a.startDate).getTime()
       ),
     [t.program.items]
